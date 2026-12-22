@@ -157,6 +157,13 @@ export function etiquettesAxe(valeurs) {
   });
 }
 
+// Étiquette de la décade 10^k : le nombre (0,01 ; 100) de 10⁻³ à 10⁴, sinon 10 et son
+// exposant (10⁻⁵).
+export function etiquetteDecade(k) {
+  if (k >= -3 && k <= 4) return String(10 ** k).replace('.', ',');
+  return `10${String(k).replace(/[-\d]/g, (c) => (c === '-' ? '⁻' : '⁰¹²³⁴⁵⁶⁷⁸⁹'[c]))}`;
+}
+
 // Séparateur d'une liste de nombres écrite en LaTeX : la virgule, sauf si l'un
 // d'eux s'écrit avec une virgule décimale (« 2,5 ; 3 », pas « 2,5, 3 ») ;
 // `chiffres` : les décimales affichées, qui décident si le nombre est entier.

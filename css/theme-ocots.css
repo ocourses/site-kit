@@ -1,0 +1,53 @@
+/*
+ * Charte ocots
+ * ------------
+ * À charger à la place de theme.css dans une page qui vit à côté d'un document fait
+ * avec ocots/design-tokens (l'activité d'un cours, ouverte depuis son site) : les rôles
+ * du socle y prennent les couleurs, les polices et les arrondis des jetons. Charger
+ * avant elle `vitepress/ocots-tokens.css`, qui définit les --ocots-*, en clair et, sous
+ * la classe `dark` de <html>, en sombre.
+ */
+
+:root {
+  --fond: var(--ocots-page-bg);
+  --fond-carte: var(--ocots-panel-bg);
+  --fond-survol: var(--ocots-c-bg-soft);
+  --texte: var(--ocots-page-text);
+  --discret: var(--ocots-c-text-2);
+  --grille: var(--ocots-c-series-grid);
+  --bordure: var(--ocots-c-border);
+  --accent: var(--ocots-c-brand);
+  --accent-fort: var(--ocots-c-brand-hover);
+  --accent-pale: var(--ocots-c-brand-soft);
+  --titre-1: var(--ocots-heading);
+  --titre-2: var(--ocots-heading);
+  --titre-3: var(--ocots-c-text-2);
+  --alerte: var(--ocots-c-theorem);
+  --perturbation: var(--ocots-c-solution);
+  --observateur: var(--ocots-c-proposition);
+  --equilibre: var(--ocots-c-conjecture);
+  --serie-1: var(--ocots-c-series-1);
+  --serie-2: var(--ocots-c-series-2);
+  --serie-3: var(--ocots-c-series-3);
+  --serie-4: var(--ocots-c-series-muted);
+  --fond-bulle: var(--ocots-c-bg-soft);
+  --bord-bulle: var(--ocots-c-border);
+  --zone-stable: var(--ocots-c-brand-soft);
+  --zone-2: var(--ocots-c-solution-soft);
+  --zone-3: var(--ocots-c-proposition-soft);
+  --observateur-zone: var(--ocots-c-proposition-soft);
+  --bloc: var(--ocots-c-bg-soft);
+  --bloc-controleur: var(--ocots-c-theorem-soft);
+  --ombre-carte: none;
+  --ombre-feuille: var(--ocots-shadow);
+  --rayon-carte: var(--ocots-radius-block);
+  --rayon-controle: var(--ocots-radius-control);
+  --police: var(--ocots-font-base);
+  --police-ui: var(--ocots-font-base);
+  --police-mono: var(--ocots-font-mono);
+  color-scheme: light;
+}
+
+:root.dark {
+  color-scheme: dark;
+}

@@ -1,6 +1,7 @@
 // KaTeX : `chargeKatex` charge la feuille et le script depuis le CDN, `rend`
 // rend une formule en mode display, `rendTexte` un texte contenant des formules
-// entre $…$.
+// entre $…$ et du gras entre **…**. Si KaTeX n'a pas pu être chargé, une formule
+// reste écrite en LaTeX : une page qui rattrape le rejet de `chargeKatex` marche quand même.
 
 import { typographie } from './format.js';
 
@@ -38,16 +39,25 @@ export function chargeKatex() {
 }
 
 export function rend(element, latex, display = true) {
+  if (!window.katex) {
+    element.textContent = latex;
+    return;
+  }
   window.katex.render(latex, element, { ...options, displayMode: display });
 }
 
 export function rendTexte(element, texte) {
   element.textContent = '';
   let formule = null;
-  texte.split(/(\$[^$]+\$)/).forEach((morceau) => {
-    if (morceau.startsWith('$') && morceau.endsWith('$') && morceau.length > 1) {
+  texte.split(/(\*\*[^*]+\*\*|\$[^$]+\$)/).forEach((morceau) => {
+    if (/^\*\*[^*]+\*\*$/.test(morceau)) {
+      const gras = document.createElement('strong');
+      rendTexte(gras, morceau.slice(2, -2));
+      element.appendChild(gras);
+      formule = null;
+    } else if (morceau.startsWith('$') && morceau.endsWith('$') && morceau.length > 1) {
       formule = document.createElement('span');
-      window.katex.render(morceau.slice(1, -1), formule, { ...options, displayMode: false });
+      rend(formule, morceau.slice(1, -1), false);
       element.appendChild(formule);
     } else if (morceau) {
       const t = typographie(morceau);
@@ -68,11 +78,11 @@ export function rendTexte(element, texte) {
   });
 }
 
-// Rend les formules $…$ des textes statiques de la page.
+// Rend les formules $…$ et le gras **…** des textes statiques de la page.
 export function rendStatique(racine) {
   const marcheur = document.createTreeWalker(racine, NodeFilter.SHOW_TEXT);
   const noeuds = [];
-  while (marcheur.nextNode()) if (/\$[^$]+\$/.test(marcheur.currentNode.nodeValue)) noeuds.push(marcheur.currentNode);
+  while (marcheur.nextNode()) if (/\$[^$]+\$|\*\*[^*]+\*\*/.test(marcheur.currentNode.nodeValue)) noeuds.push(marcheur.currentNode);
   for (const noeud of noeuds) {
     const span = document.createElement('span');
     rendTexte(span, noeud.nodeValue);

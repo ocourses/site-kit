@@ -98,29 +98,45 @@ export function ajoutePas(saisie, options = {}) {
 // de saisie et les touches ↑ ↓ (PageHaut, PageBas ou Maj : dix pas) quand elle a
 // le focus, enfin la saisie au clavier. Les boutons et les touches déplacent la
 // valeur de `pasFleche` (par défaut `pas`).
-export function champ(parent, { latex, min, max, pas, valeur, unite = '', pasFleche = pas }, change) {
+// `echelle: 'log'` : le curseur parcourt [min, max] (min > 0) en échelle logarithmique,
+// pour une grandeur qui se divise plus qu'elle ne se soustrait (une tolérance, un pas) ;
+// il donne des valeurs à deux chiffres significatifs.
+export function champ(parent, { latex, min, max, pas, valeur, unite = '', pasFleche = pas, echelle = 'lineaire' }, change) {
   const { etiquette, saisie, u } = elements(latex, unite);
   const curseur = document.createElement('input');
-  Object.assign(curseur, { type: 'range', min, max, step: pas });
+  const log = echelle === 'log';
+  const limites = { min, max };
+  Object.assign(curseur, log ? { type: 'range', min: 0, max: 1, step: 0.005 } : { type: 'range', min, max, step: pas });
   curseur.setAttribute('aria-label', nomLisible(etiquette));
+  // Position du curseur ↔ valeur ; en échelle log, un lecteur d'écran lit la valeur.
+  const place = (v) => {
+    curseur.value = log ? Math.log(v / limites.min) / Math.log(limites.max / limites.min) : v;
+    if (log) curseur.setAttribute('aria-valuetext', affiche(v));
+  };
+  const lit = () => (log ? Number((limites.min * (limites.max / limites.min) ** Number(curseur.value)).toPrecision(2)) : Number(curseur.value));
+  let courante = valeur;
   const fixe = (v, chiffres = 6) => {
-    curseur.value = v;
+    courante = v;
+    place(v);
     saisie.value = affiche(v, chiffres);
   };
   fixe(valeur);
 
   curseur.addEventListener('input', () => {
-    saisie.value = curseur.value.replace('.', ',');
-    change(Number(curseur.value));
+    courante = lit();
+    if (log) curseur.setAttribute('aria-valuetext', affiche(courante));
+    saisie.value = affiche(courante);
+    change(courante);
   });
   saisie.addEventListener('change', () => {
     const v = nombre(saisie.value);
-    if (!Number.isFinite(v)) {
-      saisie.value = curseur.value.replace('.', ',');
+    if (!Number.isFinite(v) || (log && v <= 0)) {
+      saisie.value = affiche(courante);
       return;
     }
     // La saisie au clavier peut sortir des bornes du curseur.
-    curseur.value = v;
+    courante = v;
+    place(v);
     change(v);
   });
 
@@ -128,15 +144,15 @@ export function champ(parent, { latex, min, max, pas, valeur, unite = '', pasFle
   ligne.className = 'champ';
   ligne.append(etiquette, curseur, saisie, u);
   parent.appendChild(ligne);
-  const limites = { min, max };
   ajoutePas(saisie, { pas: pasFleche, limites, nom: nomLisible(etiquette) });
   // `bornes(min, max)` change l'étendue du curseur et des flèches (le cadre
   // d'une figure qui dépend d'un choix) ; la saisie au clavier peut en sortir.
   // `fixeMax(m)` ne change que le maximum (la valeur maximale d'un indice
   // dépend du cas choisi).
   const bornes = (a, b) => {
-    Object.assign(curseur, { min: a, max: b });
     Object.assign(limites, { min: a, max: b });
+    if (log) place(courante);
+    else Object.assign(curseur, { min: a, max: b });
   };
   return { fixe: (v) => fixe(v, 4), bornes, fixeMax: (m) => bornes(limites.min, m) };
 }

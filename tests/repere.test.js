@@ -10,7 +10,7 @@ import { installeDom, installeStyleCalcule } from './aides/faux-dom.js';
 
 installeDom();
 installeStyleCalcule();
-const { graduations, Repere } = await import('../js/ui/repere.js');
+const { decades, graduations, Repere } = await import('../js/ui/repere.js');
 
 const proche = (a, b, tol = 1e-9) => assert.ok(Math.abs(a - b) <= tol, `${a} ≠ ${b}`);
 
@@ -104,4 +104,19 @@ test('Repere.axes : `dans` place les graduations sous l’axe, pas au bas du can
   r.axes({ dans: { x: [0, 10], y: [-1, 1] } });
   const sousAxe = textes(r).find((a) => a.args[0] === '0' && a.textAlign === 'center');
   proche(sousAxe.args[2], r.Y(0) + 14);
+});
+
+test('decades : les entiers de l’intervalle, éclaircis quand ils se serrent', () => {
+  assert.deepEqual(decades(-3, 1, 200), [-3, -2, -1, 0, 1]);
+  assert.deepEqual(decades(-2.5, 0.5, 200), [-2, -1, 0]);
+  assert.deepEqual(decades(-16, 0, 160), [-16, -12, -8, -4, 0]);
+  assert.deepEqual(decades(1, 1, 200), []);
+});
+
+test('Repere.axes : `log.y` écrit la valeur de la décade, l’autre axe ne change pas', () => {
+  const r = repere({ y: [-5, 1], hauteur: 400 });
+  r.axes({ log: { y: true }, enL: true });
+  const ordonnees = textes(r).filter((a) => a.textAlign === 'right' && a.args[1] < 40).map((a) => a.args[0]);
+  assert.deepEqual(ordonnees, ['10⁻⁵', '10⁻⁴', '0,001', '0,01', '0,1', '1', '10']);
+  assert.ok(textes(r).some((a) => a.args[0] === '10' && a.args[1] > 300));
 });
