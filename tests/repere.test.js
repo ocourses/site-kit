@@ -109,7 +109,7 @@ test('Repere.axes : `dans` place les graduations sous l’axe, pas au bas du can
 test('decades : les entiers de l’intervalle, éclaircis quand ils se serrent', () => {
   assert.deepEqual(decades(-3, 1, 200), [-3, -2, -1, 0, 1]);
   assert.deepEqual(decades(-2.5, 0.5, 200), [-2, -1, 0]);
-  assert.deepEqual(decades(-16, 0, 160), [-16, -12, -8, -4, 0]);
+  assert.deepEqual(decades(-16, 0, 100), [-16, -12, -8, -4, 0]);
   assert.deepEqual(decades(1, 1, 200), []);
 });
 

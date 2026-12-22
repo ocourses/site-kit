@@ -27,7 +27,7 @@ export function graduations(a, b, longueurPx, espacement = 55) {
 
 // Les décades de [a, b] (logarithmes décimaux) : les entiers, éclaircis quand ils se
 // serreraient à moins de `espacement` px.
-export function decades(a, b, longueurPx, espacement = 40) {
+export function decades(a, b, longueurPx, espacement = 25) {
   if (!(b > a)) return [];
   const saut = Math.max(1, Math.ceil((espacement * (b - a)) / longueurPx));
   const valeurs = [];
@@ -159,7 +159,7 @@ export class Repere {
     const col = this.col;
     const { x: [a, b], y: [c, d] } = dans ?? this.cadre;
     const longueur = dans ? this.sx * (b - a) : this.L;
-    let gx = (log.x ? decades : graduations)(a, b, longueur);
+    let gx = log.x ? decades(a, b, longueur, 45) : graduations(a, b, longueur);
     let textesX = log.x ? gx.map(etiquetteDecade) : etiquettesAxe(gx);
     ctx.save();
     ctx.font = '11px system-ui, sans-serif';
@@ -170,7 +170,8 @@ export class Repere {
       textesX = etiquettesAxe(gx);
     }
     ctx.restore();
-    const gy = ordonnees ? (log.y ? decades : graduations)(c, d, dans ? this.sy * (d - c) : this.H, 40) : [];
+    const hauteur = dans ? this.sy * (d - c) : this.H;
+    const gy = !ordonnees ? [] : log.y ? decades(c, d, hauteur) : graduations(c, d, hauteur, 40);
     const [gauche, droite] = dans ? [this.X(a), this.X(b)] : [this.marges.gauche, this.marges.gauche + this.L];
     const [haut, bas] = dans ? [this.Y(d), this.Y(c)] : [this.marges.haut, this.marges.haut + this.H];
     ctx.save();
