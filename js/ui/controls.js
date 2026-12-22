@@ -114,10 +114,12 @@ export function champ(parent, { latex, min, max, pas, valeur, unite = '', pasFle
     if (log) curseur.setAttribute('aria-valuetext', affiche(v));
   };
   const lit = () => (log ? Number((limites.min * (limites.max / limites.min) ** Number(curseur.value)).toPrecision(2)) : Number(curseur.value));
-  let courante = valeur;
+  // En échelle log, la valeur arrondie ne tombe pas exactement sur la position du curseur :
+  // redonner la valeur courante ne le déplace pas (au clavier, il resterait bloqué).
+  let courante = null;
   const fixe = (v, chiffres = 6) => {
+    if (!log || v !== courante) place(v);
     courante = v;
-    place(v);
     saisie.value = affiche(v, chiffres);
   };
   fixe(valeur);

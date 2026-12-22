@@ -26,6 +26,8 @@ Un cours **épingle une version** de ce dépôt (sous-module `site/socle/`).
 
 - **`Repere.axes`** : `log: { x, y }`, les axes dont la coordonnée est un logarithme décimal portent la valeur de la décade (0,01) au lieu de −2 ; `decades` et `etiquetteDecade`. Les cinq figures en log du cours de calcul différentiel peuvent s'en servir.
 
+- **`Repere.axes`** : des étiquettes plus larges que l'écart entre deux graduations sont éclaircies au lieu de se toucher ; de grands entiers voisins (100 005) s'écrivent en entier.
+
 - **Licence** : MIT ([`LICENSE`](LICENSE)).
 
 - **Tests de `scripts/captures.py` et `scripts/verifie-cours.py`** (`scripts/tests/`) : les pages à capturer, `comparer` avec un faux `compare` ; l'extraction des blocs propres au cours, la façade, et la vérification de bout en bout sur un cours écrit par le test.

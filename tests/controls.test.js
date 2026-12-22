@@ -179,3 +179,13 @@ test('champ log : une saisie nulle ou négative est refusée, la valeur d’avan
   }
   assert.deepEqual(recus, []);
 });
+
+test('champ log : au clavier, le curseur avance même quand la valeur arrondie ne change pas', () => {
+  const cadre = {};
+  const { api, curseur } = champLog((v) => cadre.api.fixe(v)); // une page qui redonne chaque valeur
+  cadre.api = api;
+  api.fixe(0.01);
+  curseur.value = '0.005'; // un cran : 0,0102, arrondi à 0,01
+  curseur.dispatchEvent(evenement('input', { bubbles: false }));
+  assert.equal(curseur.value, '0.005');
+});

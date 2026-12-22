@@ -139,6 +139,7 @@ export function latexScientifiqueFixe(v, decimales = 2) {
 // Étiquettes d'un axe de graduations régulières : même nombre de décimales
 // pour toutes, et l'ordre de grandeur en notation scientifique (5e-3) quand les
 // valeurs sont très petites ou très grandes, pour ne jamais lire « 0 » partout.
+// De grands entiers voisins (100 005, 100 010) s'écrivent en entier, chiffres groupés par trois.
 export function etiquettesAxe(valeurs) {
   const finies = valeurs.filter(Number.isFinite);
   const max = Math.max(0, ...finies.map(Math.abs));
@@ -146,6 +147,8 @@ export function etiquettesAxe(valeurs) {
   const ecarts = finies.slice(1).map((v, i) => Math.abs(v - finies[i])).filter((d) => d > 0);
   const pas = ecarts.length ? Math.min(...ecarts) : max;
   const e = Math.floor(Math.log10(max) + 1e-9);
+  const voisins = e >= 5 && pas < 10 ** (e - 2) && finies.every((v) => Number.isInteger(Number(v.toPrecision(12))));
+  if (voisins) return valeurs.map((v) => (Number.isFinite(v) ? String(Math.round(v)).replace(/\B(?=(\d{3})+$)/g, '\u202f').replace('-', '−') : ''));
   const scientifique = e <= -3 || e >= 5;
   const echelle = scientifique ? 10 ** e : 1;
   const decimales = Math.min(12, Math.max(0, Math.ceil(-Math.log10(pas / echelle) - 1e-9)));

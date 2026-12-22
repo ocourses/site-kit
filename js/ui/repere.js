@@ -158,7 +158,18 @@ export class Repere {
     const ctx = this.ctx;
     const col = this.col;
     const { x: [a, b], y: [c, d] } = dans ?? this.cadre;
-    const gx = (log.x ? decades : graduations)(a, b, dans ? this.sx * (b - a) : this.L);
+    const longueur = dans ? this.sx * (b - a) : this.L;
+    let gx = (log.x ? decades : graduations)(a, b, longueur);
+    let textesX = log.x ? gx.map(etiquetteDecade) : etiquettesAxe(gx);
+    ctx.save();
+    ctx.font = '11px system-ui, sans-serif';
+    // Des étiquettes plus larges que l'écart entre deux graduations se toucheraient : on éclaircit.
+    const largeur = Math.max(0, ...textesX.map((t) => ctx.measureText(t).width));
+    if (!log.x && gx.length > 1 && largeur + 6 > (this.sx * (gx.at(-1) - gx[0])) / (gx.length - 1)) {
+      gx = graduations(a, b, longueur, largeur + 16);
+      textesX = etiquettesAxe(gx);
+    }
+    ctx.restore();
     const gy = ordonnees ? (log.y ? decades : graduations)(c, d, dans ? this.sy * (d - c) : this.H, 40) : [];
     const [gauche, droite] = dans ? [this.X(a), this.X(b)] : [this.marges.gauche, this.marges.gauche + this.L];
     const [haut, bas] = dans ? [this.Y(d), this.Y(c)] : [this.marges.haut, this.marges.haut + this.H];
@@ -193,7 +204,7 @@ export class Repere {
     ctx.textAlign = 'center';
     // Une graduation trop proche du bord droit serait coupée : on l'aligne sur le bord.
     const total = this.marges.gauche + this.L + this.marges.droite;
-    (log.x ? gx.map(etiquetteDecade) : etiquettesAxe(gx)).forEach((t, i) => {
+    textesX.forEach((t, i) => {
       const x = this.X(gx[i]);
       const coupee = x + ctx.measureText(t).width / 2 > total - 1;
       ctx.textAlign = coupee ? 'right' : 'center';

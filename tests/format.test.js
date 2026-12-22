@@ -5,6 +5,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
 import {
+  etiquetteDecade,
   chiffresEntiers,
   etiquettesAxe,
   latexComplexe,
@@ -211,4 +212,13 @@ test('largeur constante sur toute la plage : latexMatriceFixe, coefficients sous
 test('le test de largeur voit une largeur qui change (garde du test lui-même)', () => {
   assert.throws(() => memeLargeur('latexNombre', pas(-9.99, 9.99, 100), (v) => latexNombre(v, 3)));
   assert.throws(() => memeLargeur('latexScientifique', [1e-5, 1e-2], (v) => latexScientifique(v, 3)));
+});
+
+test('etiquettesAxe : de grands entiers voisins s’écrivent en entier', () => {
+  assert.deepEqual(etiquettesAxe([100000, 100005, 100010]), ['100\u202f000', '100\u202f005', '100\u202f010']);
+  assert.deepEqual(etiquettesAxe([0, 100000, 200000]), ['0e5', '1e5', '2e5'].map((t, i) => (i ? t : '0')));
+});
+
+test('etiquetteDecade : la valeur, ou 10 et son exposant', () => {
+  assert.deepEqual([-12, -4, -3, 0, 4, 5].map(etiquetteDecade), ['10⁻¹²', '10⁻⁴', '0,001', '1', '10000', '10⁵']);
 });

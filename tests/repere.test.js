@@ -120,3 +120,13 @@ test('Repere.axes : `log.y` écrit la valeur de la décade, l’autre axe ne cha
   assert.deepEqual(ordonnees, ['10⁻⁵', '10⁻⁴', '0,001', '0,01', '0,1', '1', '10']);
   assert.ok(textes(r).some((a) => a.args[0] === '10' && a.args[1] > 300));
 });
+
+test('Repere.axes : des étiquettes trop larges pour leur pas sont éclaircies', () => {
+  const compte = (largeurTexte) => {
+    const r = repere({ x: [100000, 100050], contexte: fauxContexte({ largeurTexte }) });
+    r.axes({ enL: true });
+    return textes(r).filter((a) => a.args[0].startsWith('100')).length;
+  };
+  assert.equal(compte((t) => t.length * 4), 6);
+  assert.equal(compte((t) => t.length * 14), 3);
+});
