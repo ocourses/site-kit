@@ -21,6 +21,10 @@ export function couleurs() {
   };
 }
 
+// Appelle `rappel` quand les couleurs changent : le réglage du système, ou une classe
+// posée sur <html> (le choix du lecteur, sur un site qui en offre un : `dark`).
 export function surChangementTheme(rappel) {
   window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', rappel);
+  if (typeof MutationObserver === 'undefined') return; // sous Node
+  new MutationObserver(rappel).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
 }

@@ -16,11 +16,25 @@ Un cours **épingle une version** de ce dépôt (sous-module `site/socle/`).
 
 ### Ajouté
 
+- **Charte ocots** (`css/theme-ocots.css`) : à charger à la place de `theme.css` dans une page qui vit à côté d'un document fait avec `ocots/design-tokens` (l'activité d'un cours, ouverte depuis son site). Elle définit les mêmes rôles à partir des jetons ; un test garde les deux feuilles d'accord. Premier usage : ocourses/demo-course.dev#141 (décision 16).
+
+- **`surChangementTheme`** suit aussi la classe de `<html>` : un site qui offre un choix clair ou sombre (`dark`) redessine ses canevas. Rien ne change pour un site qui ne suit que le système.
+
+- **`rendTexte` et `rendStatique`** : `**…**` est du gras, formules comprises. Aucun texte des trois cours n'en contient. Sans KaTeX (chargement refusé et rattrapé par la page), une formule reste écrite en LaTeX au lieu de lever une erreur.
+
+- **`champ`** : `echelle: 'log'`, un curseur logarithmique pour une tolérance ou un pas.
+
+- **`Repere.axes`** : `log: { x, y }`, les axes dont la coordonnée est un logarithme décimal portent la valeur de la décade (0,01) au lieu de −2 ; `decades` et `etiquetteDecade`. Les cinq figures en log du cours de calcul différentiel peuvent s'en servir.
+
+- **`Repere.axes`** : des étiquettes plus larges que l'écart entre deux graduations sont éclaircies au lieu de se toucher ; de grands entiers voisins (100 005) s'écrivent en entier.
+
 - **Licence** : MIT ([`LICENSE`](LICENSE)).
 
 - **Tests de `scripts/captures.py` et `scripts/verifie-cours.py`** (`scripts/tests/`) : les pages à capturer, `comparer` avec un faux `compare` ; l'extraction des blocs propres au cours, la façade, et la vérification de bout en bout sur un cours écrit par le test.
 
 ### Corrigé
+
+- **`champ`** : après une saisie illisible, la boîte reprend la dernière valeur, même hors des bornes du curseur (elle prenait la borne).
 
 - **`scripts/captures.py`** : une entrée de catalogue écrite sur une ligne (`{ id: 'droite', …, disponible: true }`, le format du cours minimal) donnait l'identifiant du thème qui la contient ; `prendre` capturait des pages qui n'existent pas. Les catalogues sur plusieurs lignes des cours donnent les mêmes pages qu'avant.
 

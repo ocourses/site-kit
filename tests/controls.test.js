@@ -144,3 +144,48 @@ test('boutons ▲ ▼ : la répétition s’arrête quand le bouton quitte la pa
   for (let k = 0; k < 20; k++) t.mock.timers.tick(100);
   assert.equal(saisie.value, '3', 'retiré de la page : plus de répétition');
 });
+
+const champLog = (change = () => {}) => {
+  const parent = el('div');
+  const api = champ(parent, { latex: 'e', min: 0.01, max: 1, pas: 0.01, valeur: 0.1, echelle: 'log' }, change);
+  return { api, curseur: parent.querySelector('[type=range]') ?? parent.querySelectorAll('input')[0], saisie: parent.querySelectorAll('input')[1] };
+};
+
+test('champ log : le curseur est au milieu pour la moyenne géométrique des bornes', () => {
+  const { curseur, saisie } = champLog();
+  assert.ok(Math.abs(Number(curseur.value) - 0.5) < 1e-9);
+  assert.equal(saisie.value, '0,1');
+  assert.equal(curseur.getAttribute('aria-valuetext'), '0,1');
+});
+
+test('champ log : le curseur donne une valeur à deux chiffres', () => {
+  const recus = [];
+  const { curseur, saisie } = champLog((v) => recus.push(v));
+  for (const t of ['0', '0.25', '1']) {
+    curseur.value = t;
+    curseur.dispatchEvent(evenement('input', { bubbles: false }));
+  }
+  assert.deepEqual(recus, [0.01, 0.032, 1]);
+  assert.equal(saisie.value, '1');
+});
+
+test('champ log : une saisie nulle ou négative est refusée, la valeur d’avant revient', () => {
+  const recus = [];
+  const { saisie } = champLog((v) => recus.push(v));
+  for (const texte of ['0', '−2', 'abc']) {
+    saisie.value = texte;
+    change(saisie);
+    assert.equal(saisie.value, '0,1');
+  }
+  assert.deepEqual(recus, []);
+});
+
+test('champ log : au clavier, le curseur avance même quand la valeur arrondie ne change pas', () => {
+  const cadre = {};
+  const { api, curseur } = champLog((v) => cadre.api.fixe(v)); // une page qui redonne chaque valeur
+  cadre.api = api;
+  api.fixe(0.01);
+  curseur.value = '0.005'; // un cran : 0,0102, arrondi à 0,01
+  curseur.dispatchEvent(evenement('input', { bubbles: false }));
+  assert.equal(curseur.value, '0.005');
+});

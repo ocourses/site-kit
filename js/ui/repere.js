@@ -8,7 +8,7 @@
 // l'appeler au début de chaque dessin.
 
 import { ajusteCanevas } from './canevas.js';
-import { etiquettesAxe } from './format.js';
+import { etiquetteDecade, etiquettesAxe } from './format.js';
 import { couleurs } from './theme.js';
 
 // Graduations régulières « rondes » couvrant [a, b], une tous les `espacement` px
@@ -22,6 +22,16 @@ export function graduations(a, b, longueurPx, espacement = 55) {
   const debut = Math.ceil(a / pas - 1e-9) * pas;
   const valeurs = [];
   for (let v = debut; v <= b + pas * 1e-9; v += pas) valeurs.push(Math.abs(v) < pas * 1e-9 ? 0 : v);
+  return valeurs;
+}
+
+// Les décades de [a, b] (logarithmes décimaux) : les entiers, éclaircis quand ils se
+// serreraient à moins de `espacement` px.
+export function decades(a, b, longueurPx, espacement = 25) {
+  if (!(b > a)) return [];
+  const saut = Math.max(1, Math.ceil((espacement * (b - a)) / longueurPx));
+  const valeurs = [];
+  for (let k = Math.ceil(a / saut - 1e-9) * saut; k <= b + 1e-9; k += saut) valeurs.push(k + 0);
   return valeurs;
 }
 
@@ -142,12 +152,26 @@ export class Repere {
   // `dans` : { x: [a, b], y: [c, d] }, les axes et graduations restent dans ce
   // rectangle, plus petit que le cadre (un cadre élargi par `egal`) ; les
   // graduations de x vont alors juste sous l'axe, et non au bas du canevas.
-  axes({ noms = ['', ''], grille = true, nomsAuBord = false, ordonnees = true, dans = null, enL = false } = {}) {
+  // `log` : { x, y }, les axes dont la coordonnée est un logarithme décimal ; leurs
+  // graduations sont les décades, et portent la valeur (0,01) et non son logarithme (−2).
+  axes({ noms = ['', ''], grille = true, nomsAuBord = false, ordonnees = true, dans = null, enL = false, log = {} } = {}) {
     const ctx = this.ctx;
     const col = this.col;
     const { x: [a, b], y: [c, d] } = dans ?? this.cadre;
-    const gx = graduations(a, b, dans ? this.sx * (b - a) : this.L);
-    const gy = ordonnees ? graduations(c, d, dans ? this.sy * (d - c) : this.H, 40) : [];
+    const longueur = dans ? this.sx * (b - a) : this.L;
+    let gx = log.x ? decades(a, b, longueur, 45) : graduations(a, b, longueur);
+    let textesX = log.x ? gx.map(etiquetteDecade) : etiquettesAxe(gx);
+    ctx.save();
+    ctx.font = '11px system-ui, sans-serif';
+    // Des étiquettes plus larges que l'écart entre deux graduations se toucheraient : on éclaircit.
+    const largeur = Math.max(0, ...textesX.map((t) => ctx.measureText(t).width));
+    if (!log.x && gx.length > 1 && largeur + 6 > (this.sx * (gx.at(-1) - gx[0])) / (gx.length - 1)) {
+      gx = graduations(a, b, longueur, largeur + 16);
+      textesX = etiquettesAxe(gx);
+    }
+    ctx.restore();
+    const hauteur = dans ? this.sy * (d - c) : this.H;
+    const gy = !ordonnees ? [] : log.y ? decades(c, d, hauteur) : graduations(c, d, hauteur, 40);
     const [gauche, droite] = dans ? [this.X(a), this.X(b)] : [this.marges.gauche, this.marges.gauche + this.L];
     const [haut, bas] = dans ? [this.Y(d), this.Y(c)] : [this.marges.haut, this.marges.haut + this.H];
     ctx.save();
@@ -181,14 +205,14 @@ export class Repere {
     ctx.textAlign = 'center';
     // Une graduation trop proche du bord droit serait coupée : on l'aligne sur le bord.
     const total = this.marges.gauche + this.L + this.marges.droite;
-    etiquettesAxe(gx).forEach((t, i) => {
+    textesX.forEach((t, i) => {
       const x = this.X(gx[i]);
       const coupee = x + ctx.measureText(t).width / 2 > total - 1;
       ctx.textAlign = coupee ? 'right' : 'center';
       ctx.fillText(t, coupee ? total - 1 : x, (dans ? this.Y(y0) : this.marges.haut + this.H) + 14);
     });
     ctx.textAlign = 'right';
-    etiquettesAxe(gy).forEach((t, i) => ctx.fillText(t, this.marges.gauche - 4, this.Y(gy[i]) + 4));
+    (log.y ? gy.map(etiquetteDecade) : etiquettesAxe(gy)).forEach((t, i) => ctx.fillText(t, this.marges.gauche - 4, this.Y(gy[i]) + 4));
     if (nomsAuBord) {
       if (noms[0]) ecritNom(ctx, noms[0], this.marges.gauche + this.L - 4, this.marges.haut + this.H - 6, 'right', col.fond);
       if (noms[1]) ecritNom(ctx, noms[1], this.marges.gauche + 6, this.marges.haut + 14, 'left', col.fond);

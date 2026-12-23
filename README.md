@@ -95,7 +95,8 @@ lui-même : `site.yml` du dépôt étudiant publie `site/` tel quel
 
 Fichiers identiques dans les trois sites, repris tels quels (octet pour octet) :
 
-- `css/theme.css` : la charte, en variables CSS ;
+- `css/theme.css` : la charte, en variables CSS (`css/theme-ocots.css` la remplace dans une page
+  à côté d'un document fait avec `ocots/design-tokens`) ;
 - `js/ui/{onglets,preferences,infobulle,theme}.js` ;
 - `serve.mjs` : serveur de développement sans cache, qui sert le dossier courant.
   Dans un cours : `"serve": "node socle/serve.mjs"` (lancé depuis `site/`) ;

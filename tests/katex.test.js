@@ -9,7 +9,7 @@ import { installeKatex } from './aides/faux-katex.js';
 
 installeDom();
 installeKatex();
-const { rendTexte } = await import('../js/ui/katex.js');
+const { rendStatique, rendTexte } = await import('../js/ui/katex.js');
 
 const rend = (texte) => {
   const p = document.createElement('p');
@@ -46,4 +46,36 @@ test('rendTexte : appliquer deux fois remplace le contenu', () => {
   const p = rend('$a$');
   rendTexte(p, 'plus rien');
   assert.equal(p.textContent, 'plus rien');
+});
+
+test('rendTexte : **…** est du gras, formules comprises', () => {
+  const p = rend('**Aucun $N$.** Pour **tout** $x$.');
+  assert.deepEqual(p.querySelectorAll('strong').map((s) => s.textContent), ['Aucun N.', 'tout']);
+  assert.equal(p.textContent, 'Aucun N. Pour tout x.');
+});
+
+test('rendTexte : des étoiles dans une formule, ou seules, ne sont pas du gras', () => {
+  for (const [source, attendu] of [['$a^{**}$ et $b^{**}$', 'a^{**} et b^{**}'], ['2 ** 3', '2 ** 3'], ['****', '****']]) {
+    const p = rend(source);
+    assert.equal(p.querySelector('strong'), null, source);
+    assert.equal(p.textContent, attendu);
+  }
+});
+
+test('rendStatique : formules et gras des textes déjà dans la page', () => {
+  const racine = document.createElement('div');
+  racine.append('Une suite $u$ **converge**');
+  rendStatique(racine);
+  assert.equal(racine.textContent, 'Une suite u converge');
+  assert.equal(racine.querySelector('strong').textContent, 'converge');
+});
+
+test('sans KaTeX (chargement refusé), les formules restent en LaTeX', () => {
+  const { katex } = window;
+  delete window.katex;
+  try {
+    assert.equal(rend('soit $\\ell$, puis').textContent, 'soit \\ell, puis');
+  } finally {
+    window.katex = katex;
+  }
 });
