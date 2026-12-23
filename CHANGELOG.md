@@ -6,7 +6,7 @@ Un cours **épingle une version** de ce dépôt (sous-module `site/socle/`).
 
 ---
 
-## Unreleased
+## Non publié
 
 ### Ajouté
 
