@@ -4,17 +4,19 @@ import { typographie } from '../ui/format.js';
 import { rend, rendTexte } from '../ui/katex.js';
 
 // Choix exclusif par boutons radio, le même partout. `options` :
-// [{ valeur, texte | latex }] ; `change(valeur)` à chaque choix de l'utilisateur ;
+// [{ valeur, texte | latex, lu }] : `lu` est le nom lu par un lecteur d’écran, à donner avec
+// `latex` (un navigateur ne tire pas de nom d’une formule) ; `change(valeur)` à chaque choix de l'utilisateur ;
 // `fixe(valeur)` coche l'option sans appeler `change`.
 export function choixRadios(parent, { nom, options, change }) {
   const element = document.createElement('div');
   element.className = 'choix';
   element.setAttribute('role', 'radiogroup');
-  const radios = options.map(({ valeur, texte, latex }) => {
+  const radios = options.map(({ valeur, texte, latex, lu }) => {
     const label = document.createElement('label');
     const input = document.createElement('input');
     Object.assign(input, { type: 'radio', name: nom, value: valeur });
     input.addEventListener('change', () => change(valeur));
+    if (lu) input.setAttribute('aria-label', lu);
     const nomOption = document.createElement('span');
     if (latex) rend(nomOption, latex, false);
     else nomOption.textContent = typographie(texte);

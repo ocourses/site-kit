@@ -77,6 +77,12 @@ test('choixRadios : `fixe` coche l’option sans appeler `change`', () => {
   assert.deepEqual(appels, []);
 });
 
+test('choixRadios : `lu` nomme une option pour un lecteur d’écran', () => {
+  const options = [{ valeur: 'a', latex: 'u_n = 2', lu: 'u n égale 2' }, { valeur: 'b', texte: 'B' }];
+  const { element } = briques.choixRadios(el('div'), { nom: 'n', options, change: () => {} });
+  assert.deepEqual(element.querySelectorAll('input').map((r) => r.getAttribute('aria-label')), ['u n égale 2', null]);
+});
+
 test('tableau : un en-tête et une ligne par entrée', () => {
   const t = briques.tableau(el('div'), ['a', 'b'], [[1, 2], [3, 4]]);
   assert.equal(t.querySelectorAll('th').length, 2);

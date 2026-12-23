@@ -6,6 +6,14 @@ Un cours **épingle une version** de ce dépôt (sous-module `site/socle/`).
 
 ---
 
+## Unreleased
+
+### Ajouté
+
+- `choixRadios` : une option peut donner `lu`, le nom que dit un lecteur d'écran. Une option faite d'une formule seule (`latex`) n'en avait aucun. Rien ne change sans `lu`. Pour ocourses/demo-course.dev#164.
+
+---
+
 ## v0.6.0 — 2026-12-23
 
 ### Modifié
