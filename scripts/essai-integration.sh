@@ -11,7 +11,7 @@
 # éprouve le mécanisme, pas le contenu du dépôt. L'étape 6 charge KaTeX depuis
 # jsDelivr : elle demande le réseau.
 #
-# Usage : scripts/essai-integration.sh [chemin/vers/ocots-publication]
+# Usage : scripts/essai-integration.sh [chemin/vers/publish-tool]
 # Prérequis : git, python3, node 22+, npm, curl, publier-etudiant >= 1.2.0.
 # Facultatif : Chrome ou Chromium (CHROME=… pour le désigner), sinon l'étape 6
 # est ignorée. PORT=… change le port du serveur (8765 par défaut).
@@ -21,9 +21,9 @@ set -eu
 export GIT_AUTHOR_NAME=${GIT_AUTHOR_NAME:-essai} GIT_AUTHOR_EMAIL=${GIT_AUTHOR_EMAIL:-essai@essai}
 export GIT_COMMITTER_NAME=${GIT_COMMITTER_NAME:-essai} GIT_COMMITTER_EMAIL=${GIT_COMMITTER_EMAIL:-essai@essai}
 
-PUBLICATION=${1:-$(dirname "$0")/../../ocots-publication}
+PUBLICATION=${1:-$(dirname "$0")/../../publish-tool}
 PE="$PUBLICATION/bin/publier-etudiant"
-[ -f "$PE" ] || { echo "publier-etudiant introuvable : $PE (passer le chemin d'ocots-publication en argument)" >&2; exit 1; }
+[ -f "$PE" ] || { echo "publier-etudiant introuvable : $PE (passer le chemin de publish-tool en argument)" >&2; exit 1; }
 if [ -z "${CHROME:-}" ]; then
   for c in google-chrome chromium chromium-browser; do
     CHROME=$(command -v "$c" || true)
