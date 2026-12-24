@@ -35,10 +35,10 @@ jobs:
     needs: tests
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
-      - uses: ocots/agent-rules/actions/release@v0.2.0
+      - uses: ocots/agent-rules/actions/release@v0.7.0
         with:
           verify: |
             paquet="v$(git show "$TARGET:package.json" | node -p 'JSON.parse(require("fs").readFileSync(0)).version')"

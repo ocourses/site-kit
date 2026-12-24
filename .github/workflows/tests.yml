@@ -19,7 +19,7 @@ jobs:
     # d'une release.
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: docker://rhysd/actionlint:1.7.12
         with:
           args: -color
@@ -31,8 +31,8 @@ jobs:
       matrix:
         node: ["22", "24"]
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: ${{ matrix.node }}
       - run: npm test
@@ -40,11 +40,11 @@ jobs:
   outils:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - run: npm run test:outils
@@ -53,11 +53,11 @@ jobs:
     # Un cours qui importe le socle : ses tests, puis la page dans Chrome sans interface.
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - run: echo "EXIGE_CHROME=1" >> "$GITHUB_ENV"
@@ -69,11 +69,11 @@ jobs:
     # Sous-module, publier-etudiant, npm test côté étudiant, site servi (essai-integration.sh).
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - run: git clone --quiet --branch v1.2.0 https://github.com/ocots/publish-tool "$RUNNER_TEMP/publish-tool"
@@ -89,3 +89,12 @@ jobs:
     with:
       dossier: examples/minimal
       deployer: false
+
+  # les règles communes qu'un programme peut vérifier : langue, sous-modules épinglés, commits
+  regles:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: ocots/agent-rules/actions/check@v0.7.0
