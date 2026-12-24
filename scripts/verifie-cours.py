@@ -38,7 +38,7 @@ SITES = {
 }
 # Briques reprises dans le socle dont les cours gardent une copie : la copie du
 # cours devient une façade vers le socle, pour que ses tests exécutent le code du
-# socle. C'est la forme que prendra la migration (ocots-site#20).
+# socle. C'est la forme que prendra la migration (ocourses/site-kit#20).
 FACADES = {
     "js/illustrations/plan-trace-det.js": "../briques/plan-trace-det.js",
     "js/illustrations/portraits.js": "../briques/portraits.js",
@@ -47,7 +47,7 @@ PROPRE = json.loads((SOCLE / "scripts/propre-aux-cours.json").read_text())
 
 
 # Fichiers du socle qui ne remplacent pas encore ceux des cours : la couche de
-# configuration et les pages (ocots-site#7) prennent leurs données en argument, et
+# configuration et les pages (ocourses/site-kit#7) prennent leurs données en argument, et
 # chaque cours les adopte à sa migration. Les poser ici mesurerait la migration,
 # pas la fusion (et écraserait js/accueil.js et js/illustration.js du cours).
 A_LA_MIGRATION = {"js/config.js", "js/catalogue.js", "js/parcours.js", "js/accueil.js", "js/illustration.js", "js/glossaire.js", "js/modeles.js"}

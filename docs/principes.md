@@ -2,15 +2,15 @@
 
 # Principes du socle
 
-Suivi : ocourses/ocots-site#1
+Suivi : ocourses/site-kit#1
 
 Les principes qui ont guidé la conception et les relectures du socle (PR #10 à
 #23), chacun avec la règle qui en découle et la façon dont elle est vérifiée
 aujourd'hui. Une question de conception se tranche en citant un principe, pas
 une préférence.
 
-C'est aussi la matière des futures règles `WEB` (ocots-conventions#40) et de leur
-outillage (ocots-lint#78). La colonne « Vérifiée par » indique ce qui est déjà
+C'est aussi la matière des futures règles `WEB` (ocourses/conventions#40) et de leur
+outillage (ocourses/lint#78). La colonne « Vérifiée par » indique ce qui est déjà
 automatique, ce qui relève encore de la relecture, et ce qu'un lint pourrait
 prendre en charge.
 
