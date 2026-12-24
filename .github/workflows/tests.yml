@@ -76,8 +76,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: git clone --quiet --branch v1.2.0 https://github.com/ocourses/ocots-publication "$RUNNER_TEMP/ocots-publication"
-      - run: scripts/essai-integration.sh "$RUNNER_TEMP/ocots-publication"
+      - run: git clone --quiet --branch v1.2.0 https://github.com/ocots/publish-tool "$RUNNER_TEMP/publish-tool"
+      - run: scripts/essai-integration.sh "$RUNNER_TEMP/publish-tool"
 
   workflow-pages:
     # Le workflow réutilisable, sur ce dépôt même : ses tests, sans publier.

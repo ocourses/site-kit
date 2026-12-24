@@ -2,7 +2,7 @@
 
 # CSS : socle et surcouche par cours
 
-Suivi : ocourses/ocots-site#1 · Issue : ocourses/ocots-site#6
+Suivi : ocourses/site-kit#1 · Issue : ocourses/site-kit#6
 
 ## Relevé (feuilles `css/style.css` au 2026-10-26)
 
@@ -73,7 +73,7 @@ de chaque cours, avec les captures avant/après, pour que l'enseignant voie ce q
 `canvas.toile + :is(.bloc-maths, .texte-fixe, .barre-legende, .note)`. Elles viennent de M. Pour A s'ajoute
 `.insecable` (`white-space: nowrap`, de C), que le `katex.js` du socle a besoin de voir défini.
 
-### Dispositions communes à A et C (ocots-site#28)
+### Dispositions communes à A et C (ocourses/site-kit#28)
 
 `.grille-3` (trois colonnes, deux sous 1100 px, une sous 700 px ; en pleine page, colonnes d'au moins
 240 px dont chaque bloc est une colonne où seul le canevas rétrécit) et les rangées `plus-haut` /

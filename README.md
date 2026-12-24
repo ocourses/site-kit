@@ -44,7 +44,7 @@ git add site/socle .gitmodules && git commit -m "feat(site): ajoute le socle sit
   `git config submodule.recurse true` fait suivre les sous-modules aux
   `checkout`, `pull` et `switch`.
 
-- **Publication** : `ocots-publication` ≥ v1.2.0 copie les fichiers du
+- **Publication** : `publish-tool` ≥ v1.2.0 copie les fichiers du
   sous-module dans le dépôt étudiant (ni `.git` ni `.gitmodules` ne sont
   copiés) ; le workflow du dépôt étudiant n'initialise donc rien. Chaque cours
   épingle son sous-module `publication/` à v1.2.0 ou plus. Les outils et la
@@ -67,7 +67,7 @@ git add site/socle .gitmodules && git commit -m "feat(site): ajoute le socle sit
 ### Vérifier la chaîne
 
 ```bash
-scripts/essai-integration.sh [chemin/vers/ocots-publication]
+scripts/essai-integration.sh [chemin/vers/publish-tool]
 ```
 
 Le script monte, dans un répertoire temporaire, un socle factice, un dépôt
@@ -203,7 +203,7 @@ dim2 + tests
     -> migration d'automatique-enseignants#428
 ```
 
-Les cours en gardent une copie jusqu'à leur migration (ocots-site#20), qui la remplace
+Les cours en gardent une copie jusqu'à leur migration (ocourses/site-kit#20), qui la remplace
 par un import du socle. D'ici là, `scripts/verifie-cours.py` remplace ces copies par une
 façade vers le socle (`export * from '../briques/…'`) : les tests des cours exécutent
 déjà le code du socle.
@@ -213,7 +213,7 @@ déjà le code du socle.
 - **CI du socle** (`.github/workflows/tests.yml`) : `npm test` (Node 22 et 24), `npm run test:outils`,
   le cours minimal (`examples/minimal/`, ci-dessous : ses tests, puis `scripts/fumee.py`, ses pages
   ouvertes dans Chrome sans interface, démarrées et sans erreur de console), l'essai d'intégration
-  (`scripts/essai-integration.sh`, avec `ocots-publication` v1.2.0) et le workflow Pages ci-dessous, appelé sur
+  (`scripts/essai-integration.sh`, avec `publish-tool` v1.2.0) et le workflow Pages ci-dessous, appelé sur
   l'exemple sans publier.
 - **Workflow Pages réutilisable** (`.github/workflows/site.yml`) : les tests du site (`npm test` dans son
   dossier), puis la publication sur GitHub Pages hors pull request. Paramètres : `dossier` (défaut `site`),

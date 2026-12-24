@@ -2,7 +2,7 @@
 
 # Conception : modèle de configuration d'un site de cours
 
-Suivi : ocourses/ocots-site#1 · Issue : ocourses/ocots-site#2
+Suivi : ocourses/site-kit#1 · Issue : ocourses/site-kit#2
 
 Ce document fixe la forme de `site.config.js`, le contrat d'un module
 d'illustration et la frontière entre le socle (`site-kit`) et un cours. Il
@@ -51,7 +51,7 @@ Comparaison de `automatique` (A), `calcul-differentiel-edo` (C) et
   (`illustrations.test.js` de A et C, `catalogue.test.js` de M).
 - `js/ui/katex.js` : C a un traitement de la ponctuation collée à une formule
   que M n'a pas. La version de C est retenue à l'étape « presque identiques »
-  (ocots-site#5, voir `CHANGELOG.md`).
+  (ocourses/site-kit#5, voir `CHANGELOG.md`).
 - Les sites ont trois jours (premiers commits des 23 et 24 octobre 2026) : peu
   de préférences navigateur à préserver.
 
@@ -277,7 +277,7 @@ cours lui passe.
 | Avec doublures | Faux stockage, faux DOM minimal, faux contexte 2D espion (il enregistre les appels), faux `katex`. | `tests/aides/` du socle, partagés |
 | Contrat | `verifieCours(config)` : configuration et chaque module d'illustration. | appelé par chaque cours |
 | Contrat JS ↔ CSS | Toute variable lue par `theme.js` et toute classe posée par le JS du socle existe dans le CSS du socle. | `tests/` du socle |
-| Non-régression entre cours | Les tests de chaque cours passent avec les fichiers du socle ; le script échoue sinon. | `scripts/verifie-cours.py` (ocots-site#5) |
+| Non-régression entre cours | Les tests de chaque cours passent avec les fichiers du socle ; le script échoue sinon. | `scripts/verifie-cours.py` (ocourses/site-kit#5) |
 | Bout en bout | Les pages du cours minimal démarrent sans erreur de console (Chrome sans interface). | `scripts/fumee.py`, en CI |
 | Non-régression des pages | Pour chaque cours, un site « après » (modèles, `site.config.js` de `scripts/configs/`, JS et CSS du socle) a les mêmes éléments et styles calculés que l'existant, aux trois tailles ; le parcours du socle est celui du cours. | `scripts/site-apres.py --pages`, `scripts/styles-calcules.py`, avant chaque migration |
 
@@ -333,16 +333,16 @@ barrée, et la nouvelle est ajoutée en dessous avec sa date.
 | 4 | Version de référence d'`illustration.js` | M. | Seule à avoir « Réinitialiser » (`791511d`, « partout »). Les écarts A/C/M se réduisent au suffixe du titre et à la clé de préférences, qui deviennent `titre` et `id`. Le bouton vaut pour tous les cours, sans réglage. |
 | 5 | Clés de préférences | Pas de `clePreferences` : la clé suit `id`. On accepte une remise à zéro unique des préférences d'affichage d'A et M. | Sites de trois jours. `Preferences` traite déjà une entrée absente comme un retour aux défauts : aucun code de migration. À signaler dans le `CHANGELOG` de la version qui migre chaque cours. |
 | 6 | Gabarits HTML | ~~Pages minimales dans le cours, balisage produit par le socle, `<noscript>` ; gabarits fournis comme modèles par le socle et vérifiés par un test.~~ | ~~Un seul exemplaire du balisage, de KaTeX et des liens CSS.~~ |
-| 6 (révisée le 2026-10-26, ocots-site#7) | Gabarits HTML | Modèles **statiques complets** dans le socle (`modeles/index.html`, `modeles/illustration.html` : le balisage d'aujourd'hui, liens `socle/…`, `<noscript>`), copiés dans le cours et vérifiés par un test d'égalité ; le JavaScript ne remplit que les textes. | `illustration.html` est déjà identique dans les trois cours, `index.html` ne diffère que par quatre textes de la configuration : le modèle suffit à n'avoir qu'un exemplaire. Produire le balisage par JavaScript n'apporterait rien et serait du code à écrire et tester (KISS, YAGNI). |
+| 6 (révisée le 2026-10-26, ocourses/site-kit#7) | Gabarits HTML | Modèles **statiques complets** dans le socle (`modeles/index.html`, `modeles/illustration.html` : le balisage d'aujourd'hui, liens `socle/…`, `<noscript>`), copiés dans le cours et vérifiés par un test d'égalité ; le JavaScript ne remplit que les textes. | `illustration.html` est déjà identique dans les trois cours, `index.html` ne diffère que par quatre textes de la configuration : le modèle suffit à n'avoir qu'un exemplaire. Produire le balisage par JavaScript n'apporterait rien et serait du code à écrire et tester (KISS, YAGNI). |
 | 7 | KaTeX | Chargé par le socle depuis le CDN, version et empreinte SRI dans le chargeur. Vendorisé seulement si l'usage hors ligne devient un besoin. | Aucun changement de comportement ; le chargeur unique rend la vendorisation locale le jour venu. |
 | 8 | Drapeaux `modules` | Aucun. | Un module ES inutilisé n'est pas chargé. |
 | 9 | Clés `intro`, `glossaire` | Obligatoires. | Les trois cours ont une intro et un glossaire. |
-| 10 | Emplacement du socle | Sous-module `site/socle/`. | Proposé en ocots-site#3 (PR #11). |
+| 10 | Emplacement du socle | Sous-module `site/socle/`. | Proposé en ocourses/site-kit#3 (PR #11). |
 | 11 | Test du catalogue | `verifieCours(config)` dans le socle. | Le même test est recopié dans les trois cours. |
 | 12 | Briques d'illustration | `js/briques/` dans le socle (`commun.js`, puis `plan-trace-det`, `portraits`). | La conception réserve `js/illustrations/` aux modules du cours, qui garde son propre `commun.js` : deux fichiers de même nom et de rôles différents seraient source de confusion. |
 | 13 | Code sans test autonome (`dim2`) | Écrire des tests de caractérisation avant de le reprendre. | Le code est pur : figer ses sorties actuelles sur des cas typiques est peu coûteux, et c'est le filet de la migration. |
 | 14 | Versions | SemVer, en `v0.x` tant que les trois cours ne sont pas migrés, puis `v1.0.0`. Tag annoté `vX.Y.Z` sur le commit de merge, release créée par `release.yml` à partir du CHANGELOG. | L'interface (format de `site.config`, points d'extension, exports documentés des briques) bouge encore ; les cours épinglent une version précise. Voir le README. |
-| 15 | Simulateur | Il reste dans `automatique`. Le socle lui offre `pagesDuTheme` (seule clé facultative) et la greffe sur `#theme-<id>` de l'accueil ; le drapeau `simulateur` sort du catalogue. | Un seul cours l'emploie, il fait plus de 2 500 lignes et dépend de uPlot : c'est un domaine, pas une brique. Sans `pagesDuTheme`, A garderait une copie divergente de `parcours.js` (ocots-site#7). |
+| 15 | Simulateur | Il reste dans `automatique`. Le socle lui offre `pagesDuTheme` (seule clé facultative) et la greffe sur `#theme-<id>` de l'accueil ; le drapeau `simulateur` sort du catalogue. | Un seul cours l'emploie, il fait plus de 2 500 lignes et dépend de uPlot : c'est un domaine, pas une brique. Sans `pagesDuTheme`, A garderait une copie divergente de `parcours.js` (ocourses/site-kit#7). |
 | 16 (2026-12-22) | Charte ocots | `css/theme-ocots.css` dans le socle, bien qu'un seul cours s'en serve (exception à C2) ; ce qui n'appartient qu'à ses activités (le tracé d'une suite) reste dans ce cours. | La feuille doit suivre `theme.css`, rôle par rôle : seul un test du socle peut le garantir. Les autres ajouts de cette version servent aussi les cours existants. |
 
 Reportées : aucune. Le simulateur et le parcours sont tranchés par la décision 15.
