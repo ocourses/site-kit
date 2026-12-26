@@ -6,6 +6,14 @@ Un cours **épingle une version** de ce dépôt (sous-module `site/socle/`).
 
 ---
 
+## Non publié
+
+### Ajouté
+
+- **Langue de la page** (`js/ui/langue.js`) : dans une page `<html lang="en">`, les nombres s'écrivent avec un point décimal (`format.js`, `champ`), et les noms des boutons (pas d'une saisie, zoom, bloc repliable, légende d'une figure) sont en anglais. Rien ne change pour une page en français ou sans langue. Les pages d'illustration et l'accueil restent en français. Pour les activités en anglais de ocourses/demo-course.dev.
+
+---
+
 ## v0.7.0 — 2026-12-23
 
 ### Ajouté

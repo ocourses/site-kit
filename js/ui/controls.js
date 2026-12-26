@@ -1,13 +1,15 @@
 // Champs de réglage : curseur couplé à une saisie au clavier.
 
 import { rend } from './katex.js';
+import { decimales, dit } from './langue.js';
 
 function nombre(saisie) {
   return Number(String(saisie).replace(',', '.').replace('−', '-'));
 }
 
-// Valeur écrite dans une boîte : `chiffres` chiffres significatifs, virgule.
-const affiche = (v, chiffres = 6) => String(Number(Number(v).toPrecision(chiffres))).replace('.', ',');
+// Valeur écrite dans une boîte : `chiffres` chiffres significatifs, dans l'écriture de la
+// langue de la page ; à la saisie, la virgule et le point sont acceptés partout.
+const affiche = (v, chiffres = 6) => decimales(String(Number(Number(v).toPrecision(chiffres))));
 
 // Nom accessible d'une étiquette rendue par KaTeX : le texte MathML, sans
 // l'annotation qui répète la source LaTeX (sinon « t0t_0t0 »).
@@ -36,7 +38,7 @@ function elements(latex, unite) {
 function boutonsPas(nom, decale) {
   const boutons = document.createElement('div');
   boutons.className = 'pas-boutons';
-  for (const [symbole, sens, verbe] of [['▲', 1, 'Augmenter'], ['▼', -1, 'Diminuer']]) {
+  for (const [symbole, sens, verbe] of [['▲', 1, dit('Augmenter', 'Increase')], ['▼', -1, dit('Diminuer', 'Decrease')]]) {
     const b = document.createElement('button');
     Object.assign(b, { type: 'button', textContent: symbole, tabIndex: -1 });
     b.setAttribute('aria-label', `${verbe} ${nom}`);
