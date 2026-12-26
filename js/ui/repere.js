@@ -261,10 +261,24 @@ export class Repere {
     );
   }
 
-  point(x, y, { rayon = 4, couleur = this.col.accent, plein = true } = {}) {
+  // `forme` : 'rond' (plein ou creux) ou 'croix' ; `rayon` vaut la demi-largeur de
+  // la croix, et `plein` y est sans effet.
+  point(x, y, { rayon = 4, couleur = this.col.accent, plein = true, forme = 'rond' } = {}) {
     const ctx = this.ctx;
     ctx.save();
     ctx.beginPath();
+    if (forme === 'croix') {
+      const [px, py] = [this.X(x), this.Y(y)];
+      ctx.moveTo(px - rayon, py - rayon);
+      ctx.lineTo(px + rayon, py + rayon);
+      ctx.moveTo(px - rayon, py + rayon);
+      ctx.lineTo(px + rayon, py - rayon);
+      ctx.strokeStyle = couleur;
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      ctx.restore();
+      return;
+    }
     ctx.arc(this.X(x), this.Y(y), rayon, 0, 2 * Math.PI);
     if (plein) {
       ctx.fillStyle = couleur;
