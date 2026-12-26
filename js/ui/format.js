@@ -1,4 +1,6 @@
-// Mise en forme des nombres, en français et en LaTeX.
+// Mise en forme des nombres, dans la langue de la page (voir langue.js) et en LaTeX.
+
+import { anglais, decimales as virgule, decimalesLatex as virguleLatex } from './langue.js';
 
 // Nombre à `chiffres` chiffres significatifs, sans zéros superflus.
 function arrondi(v, chiffres) {
@@ -9,13 +11,13 @@ function arrondi(v, chiffres) {
 export function texte(v, chiffres = 3) {
   const a = arrondi(v, chiffres);
   if (Object.is(a, -0) || Math.abs(a) < 1e-12) return '0';
-  return String(a).replace('.', ',').replace('-', '−');
+  return virgule(String(a)).replace('-', '−');
 }
 
 export function latexNombre(v, chiffres = 3) {
   const a = arrondi(v, chiffres);
   if (Object.is(a, -0) || Math.abs(a) < 1e-12) return '0';
-  return String(a).replace('.', '{,}');
+  return virguleLatex(String(a));
 }
 
 export function latexComplexe(z, chiffres = 3) {
@@ -33,7 +35,7 @@ export function latexNombreFixe(v, decimales = 2, entiers = 1) {
   let s = Math.abs(v).toFixed(decimales);
   if (Number(s) === 0) v = 0;
   const manque = Math.max(0, entiers - s.split('.')[0].length);
-  s = s.replace('.', '{,}');
+  s = virguleLatex(s);
   return `${v < 0 ? '-' : '\\phantom{-}'}${'\\phantom{0}'.repeat(manque)}${s}`;
 }
 
@@ -59,7 +61,7 @@ export function latexPositifFixe(v, decimales = 3, entiers = 1) {
 // geste (une valeur propre au cas choisi : la tranche d'une fonction, un total).
 export function latexNombreFinal(v, decimales = 3) {
   const s = Math.abs(v).toFixed(decimales);
-  return `${v < 0 && Number(s) !== 0 ? '-' : ''}${s.replace('.', '{,}')}`;
+  return `${v < 0 && Number(s) !== 0 ? '-' : ''}${virguleLatex(s)}`;
 }
 
 // Nombre complexe à virgule fixe : partie réelle et partie imaginaire ont
@@ -99,7 +101,7 @@ export function nombreCourt(v, chiffres = 4) {
   if (v === 0) return '0';
   const a = Math.abs(v);
   const s = a < 1e-3 || a >= 1e5 ? Number(v.toPrecision(chiffres)).toExponential().replace('e+', 'e') : String(Number(v.toPrecision(chiffres)));
-  return s.replace('.', ',').replace(/^-/, '−');
+  return virgule(s).replace(/^-/, '−');
 }
 
 // Nombre en notation scientifique de largeur constante : signe toujours écrit,
@@ -113,7 +115,7 @@ export function nombreScientifique(v, decimales = 2) {
   const nul = Number(mantisse) === 0;
   const signe = v < 0 && !nul ? '−' : '+';
   const e = nul ? 0 : Number(exposant);
-  return `${signe}${mantisse.replace('.', ',')}e${e < 0 ? '−' : '+'}${String(Math.abs(e)).padStart(2, '0')}`;
+  return `${signe}${virgule(mantisse)}e${e < 0 ? '−' : '+'}${String(Math.abs(e)).padStart(2, '0')}`;
 }
 
 // Nombre en notation scientifique de largeur constante, en LaTeX : comme
@@ -133,7 +135,7 @@ export function latexScientifiqueFixe(v, decimales = 2) {
   const reserve = `${e < 0 ? '' : '-'}${'0'.repeat(Math.max(0, 2 - chiffres.length))}`;
   const signe = v < 0 && !nul ? '-' : '\\phantom{-}';
   const exposantLatex = `${e < 0 ? '-' : ''}${chiffres}${reserve ? `\\phantom{${reserve}}` : ''}`;
-  return `${signe}${mantisse.replace('.', '{,}')} \\cdot 10^{${exposantLatex}}`;
+  return `${signe}${virguleLatex(mantisse)} \\cdot 10^{${exposantLatex}}`;
 }
 
 // Étiquettes d'un axe de graduations régulières : même nombre de décimales
@@ -148,14 +150,14 @@ export function etiquettesAxe(valeurs) {
   const pas = ecarts.length ? Math.min(...ecarts) : max;
   const e = Math.floor(Math.log10(max) + 1e-9);
   const voisins = e >= 5 && pas < 10 ** (e - 2) && finies.every((v) => Number.isInteger(Number(v.toPrecision(12))));
-  if (voisins) return valeurs.map((v) => (Number.isFinite(v) ? String(Math.round(v)).replace(/\B(?=(\d{3})+$)/g, '\u202f').replace('-', '−') : ''));
+  if (voisins) return valeurs.map((v) => (Number.isFinite(v) ? String(Math.round(v)).replace(/\B(?=(\d{3})+$)/g, anglais() ? ',' : '\u202f').replace('-', '−') : ''));
   const scientifique = e <= -3 || e >= 5;
   const echelle = scientifique ? 10 ** e : 1;
   const decimales = Math.min(12, Math.max(0, Math.ceil(-Math.log10(pas / echelle) - 1e-9)));
   return valeurs.map((v) => {
     if (!Number.isFinite(v)) return '';
     if (Math.abs(v) < pas * 1e-6) return '0';
-    const s = (v / echelle).toFixed(decimales).replace('.', ',').replace('-', '−');
+    const s = virgule((v / echelle).toFixed(decimales)).replace('-', '−');
     return scientifique ? `${s}e${e}`.replace('e-', 'e−') : s;
   });
 }
@@ -163,15 +165,16 @@ export function etiquettesAxe(valeurs) {
 // Étiquette de la décade 10^k : le nombre (0,01 ; 100) de 10⁻³ à 10⁴, sinon 10 et son
 // exposant (10⁻⁵).
 export function etiquetteDecade(k) {
-  if (k >= -3 && k <= 4) return String(10 ** k).replace('.', ',');
+  if (k >= -3 && k <= 4) return virgule(String(10 ** k));
   return `10${String(k).replace(/[-\d]/g, (c) => (c === '-' ? '⁻' : '⁰¹²³⁴⁵⁶⁷⁸⁹'[c]))}`;
 }
 
 // Séparateur d'une liste de nombres écrite en LaTeX : la virgule, sauf si l'un
 // d'eux s'écrit avec une virgule décimale (« 2,5 ; 3 », pas « 2,5, 3 ») ;
-// `chiffres` : les décimales affichées, qui décident si le nombre est entier.
+// `chiffres` : les décimales affichées, qui décident si le nombre est entier. En anglais,
+// le point décimal ne se confond pas avec elle : toujours la virgule.
 export function separateur(valeurs, chiffres = 3) {
-  return valeurs.every((v) => Number.isInteger(Number(v.toFixed(chiffres)))) ? ',\\ ' : '\\,;\\ ';
+  return anglais() || valeurs.every((v) => Number.isInteger(Number(v.toFixed(chiffres)))) ? ',\\ ' : '\\,;\\ ';
 }
 
 // Intervalle [u, v] de bornes fermées, LaTeX ; `ouvert` : 'gauche', 'droite' ou 'les deux'.
@@ -182,7 +185,7 @@ export function latexIntervalle(u, v, { chiffres = 3, ouvert = '' } = {}) {
 }
 
 export function latexVecteur(v, chiffres = 3) {
-  return v.length === 1 ? latexNombre(v[0], chiffres) : `\\left(${v.map((x) => latexNombre(x, chiffres)).join('\\ ;\\ ')}\\right)`;
+  return v.length === 1 ? latexNombre(v[0], chiffres) : `\\left(${v.map((x) => latexNombre(x, chiffres)).join(anglais() ? ',\\ ' : '\\ ;\\ ')}\\right)`;
 }
 
 // Polynôme unitaire de coefficients c (degré décroissant), en LaTeX, en λ.

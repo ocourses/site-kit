@@ -1,5 +1,7 @@
 // Interaction à la souris sur un canevas : saisir un objet, zoomer, déplacer la vue.
 
+import { dit } from '../ui/langue.js';
+
 // Geste de la vue (déplacer, tourner) sur une figure où le bouton gauche saisit
 // un objet : bouton droit, ou Maj + gauche (pavé tactile, souris à un bouton).
 export const boutonVue = (ev) => ev.button === 2 || ev.shiftKey;
@@ -45,6 +47,9 @@ export function borneTemps([a, b], tempsPositif) {
   return tempsPositif && a < 0 ? [0, b - a] : [a, b];
 }
 
+// Un bouton du zoom : son geste, son nom et son signe.
+const boutonZoom = (geste, nom, signe) => `<button type="button" data-zoom="${geste}" aria-label="${nom}" title="${nom}">${signe}</button>`;
+
 // Zoom d'une figure : molette autour du curseur, boutons +, − et ↺ ajoutés à
 // `barre`, et, si `deplacer`, glisser pour déplacer la vue ; avec
 // `deplacer: 'droit'`, seul le geste de la vue (`boutonVue`) la déplace, et le
@@ -63,10 +68,10 @@ export function zoomable(canvas, rep, { barre, auto, redessine, deplacer = true,
   const outilsZoom = document.createElement('div');
   outilsZoom.className = 'zoom';
   outilsZoom.innerHTML =
-    `<span class="petit">molette : zoom${deplacer === 'droit' ? ', clic droit : déplacer' : deplacer ? ', glisser : déplacer' : ''}</span>` +
-    '<button type="button" data-zoom="avant" aria-label="Zoomer" title="Zoomer">+</button>' +
-    '<button type="button" data-zoom="arriere" aria-label="Dézoomer" title="Dézoomer">−</button>' +
-    '<button type="button" data-zoom="reinit" aria-label="Réinitialiser le zoom" title="Réinitialiser le zoom">↺</button>';
+    `<span class="petit">${dit('molette : zoom', 'wheel: zoom')}${deplacer === 'droit' ? dit(', clic droit : déplacer', ', right button: move') : deplacer ? dit(', glisser : déplacer', ', drag: move') : ''}</span>` +
+    boutonZoom('avant', dit('Zoomer', 'Zoom in'), '+') +
+    boutonZoom('arriere', dit('Dézoomer', 'Zoom out'), '−') +
+    boutonZoom('reinit', dit('Réinitialiser le zoom', 'Reset the zoom'), '↺');
   barre.appendChild(outilsZoom);
   outilsZoom.addEventListener('click', (ev) => {
     const bouton = ev.target.closest('button');

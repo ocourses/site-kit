@@ -2,6 +2,7 @@
 
 import { attacheInfobulle } from '../ui/infobulle.js';
 import { rendTexte } from '../ui/katex.js';
+import { dit } from '../ui/langue.js';
 
 // Section .carte avec un titre h2 (facultatif) ; renvoie la section.
 export function carte(parent, titre = null) {
@@ -29,7 +30,7 @@ export function barreOutils(parent) {
 // dans une bulle. `elements` : [forme, variable CSS de la couleur, texte], la
 // forme étant 'ligne', 'tirets', 'point', 'cercle' (point creux), 'fleche' ou
 // 'zone' (aplat) ; le texte peut contenir des formules $…$.
-export function boutonInfo(carteEl, elements, { titre = 'Ce que montre la figure', etiquette = 'Légende de la figure' } = {}) {
+export function boutonInfo(carteEl, elements, { titre = dit('Ce que montre la figure', 'What the figure shows'), etiquette = dit('Légende de la figure', 'Legend of the figure') } = {}) {
   return boutonAide(carteEl, { titre, etiquette }, (div) => {
     const liste = document.createElement('ul');
     liste.className = 'legende-bulle';
@@ -95,7 +96,7 @@ export function repliable(parent, titre, { ouvert = false, change = () => {} } =
     s.classList.toggle('ouvert', o);
     contenu.hidden = !o;
     bouton.setAttribute('aria-expanded', String(o));
-    etat.textContent = o ? 'Replier' : 'Déplier';
+    etat.textContent = o ? dit('Replier', 'Hide') : dit('Déplier', 'Show');
   };
   bouton.addEventListener('click', () => {
     const o = contenu.hidden;
