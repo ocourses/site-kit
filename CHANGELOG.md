@@ -6,6 +6,18 @@ Un cours **épingle une version** de ce dépôt (sous-module `site/socle/`).
 
 ---
 
+## Non publié
+
+### Ajouté
+
+- `Repere.point` : `forme: 'croix'` dessine une croix au lieu d'un rond, et `.pastille.croix` (forme `'croix'` de `boutonInfo`) la montre dans une légende. Deux sortes de points se distinguent ainsi sans la couleur. Rien ne change sans `forme`. Pour ocourses/demo-course.dev#200.
+
+### Modifié
+
+- `--serie-1`, `--serie-2` et `--serie-3` (`css/theme.css`) : trois teintes plus éloignées l'une de l'autre, aussi pour les daltoniens, celles des courbes de design-tokens. Un cours qui charge `css/theme-ocots.css` prend les couleurs de la version de design-tokens qu'il épingle.
+
+---
+
 ## v0.8.0 — 2026-12-26
 
 ### Ajouté

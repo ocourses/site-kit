@@ -121,6 +121,15 @@
   border: 2px solid var(--couleur-pastille);
 }
 
+/* Deux traits en diagonale : la croix que dessine `point(…, { forme: 'croix' })`. */
+.pastille.croix {
+  width: 0.65em;
+  height: 0.65em;
+  background:
+    linear-gradient(45deg, transparent calc(50% - 1px), var(--couleur-pastille) calc(50% - 1px) calc(50% + 1px), transparent calc(50% + 1px)),
+    linear-gradient(-45deg, transparent calc(50% - 1px), var(--couleur-pastille) calc(50% - 1px) calc(50% + 1px), transparent calc(50% + 1px));
+}
+
 .pastille.zone {
   width: 1.2em;
   height: 0.8em;

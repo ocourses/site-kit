@@ -43,9 +43,9 @@
   --equilibre: var(--violet-700);
   /* Séries comparées (schémas numériques, méthodes) : quatre teintes distinctes,
      sans rôle ailleurs. */
-  --serie-1: #c2410c;
-  --serie-2: #1d4ed8;
-  --serie-3: #047857;
+  --serie-1: #dc7a18;
+  --serie-2: #008ff5;
+  --serie-3: #0c6e56;
   --serie-4: #6b7280;
   /* Bulles (infobulles, légendes) : fond gris léger, bord marqué. */
   --fond-bulle: #eef2f6;
@@ -97,9 +97,9 @@
     --perturbation: var(--orange-700);
     --observateur: var(--vert-700);
     --equilibre: var(--violet-700);
-    --serie-1: #fb923c;
-    --serie-2: #60a5fa;
-    --serie-3: #34d399;
+    --serie-1: #ff5f0f;
+    --serie-2: #4c67eb;
+    --serie-3: #2eb87e;
     --serie-4: #9ca3af;
     --fond-bulle: #22364b;
     --bord-bulle: #7d97b0;

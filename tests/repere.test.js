@@ -130,3 +130,19 @@ test('Repere.axes : des étiquettes trop larges pour leur pas sont éclaircies',
   assert.equal(compte((t) => t.length * 4), 6);
   assert.equal(compte((t) => t.length * 14), 3);
 });
+
+test('point : une croix est faite de deux traits en diagonale, sans rond', () => {
+  const contexte = fauxContexte();
+  const repere = new Repere(fauxCanevas({ contexte }), { x: [0, 1], y: [0, 1] });
+  repere.prepare();
+  const dessine = (options) => {
+    contexte.appels.length = 0;
+    repere.point(0.5, 0.5, options);
+    return contexte.appels.map((a) => a.nom);
+  };
+  const croix = dessine({ forme: 'croix', rayon: 4 });
+  assert.deepEqual(croix.filter((n) => !['save', 'restore', 'beginPath'].includes(n)), ['moveTo', 'lineTo', 'moveTo', 'lineTo', 'stroke']);
+  const [a, b] = contexte.appels.filter((x) => x.nom === 'moveTo' || x.nom === 'lineTo').map((x) => x.args);
+  assert.deepEqual([b[0] - a[0], b[1] - a[1]], [8, 8]);
+  assert.ok(dessine({}).includes('arc'));
+});

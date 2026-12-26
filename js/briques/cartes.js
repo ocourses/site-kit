@@ -28,8 +28,8 @@ export function barreOutils(parent) {
 
 // Bouton « i » en haut à droite d'une carte : il ouvre la légende de la figure
 // dans une bulle. `elements` : [forme, variable CSS de la couleur, texte], la
-// forme étant 'ligne', 'tirets', 'point', 'cercle' (point creux), 'fleche' ou
-// 'zone' (aplat) ; le texte peut contenir des formules $…$.
+// forme étant 'ligne', 'tirets', 'point', 'cercle' (point creux), 'croix',
+// 'fleche' ou 'zone' (aplat) ; le texte peut contenir des formules $…$.
 export function boutonInfo(carteEl, elements, { titre = dit('Ce que montre la figure', 'What the figure shows'), etiquette = dit('Légende de la figure', 'Legend of the figure') } = {}) {
   return boutonAide(carteEl, { titre, etiquette }, (div) => {
     const liste = document.createElement('ul');
