@@ -172,6 +172,9 @@ Le socle fournit `css/theme.css` (la charte, en variables) et `css/style.css` (l
 Un cours lie `socle/css/theme.css`, `socle/css/style.css`, puis `css/cours.css` pour ce qui lui est
 propre. Voir `docs/css.md`.
 
+Deux feuilles ne sont pas dans `style.css` et se lient après elle, dans les seules pages qui s'en servent :
+`css/quiz.css` (page de quiz) et `css/etapes.css` (page en étapes, déjà comprise dans `quiz.css`).
+
 ```bash
 scripts/residu-css.py STYLE_DU_COURS.css --site DOSSIER_SITE > cours.css   # le reste d'un cours
 scripts/residu-css.py STYLE_DU_COURS.css --nouveautes                       # ce que le socle lui apporte
@@ -184,6 +187,15 @@ scripts/styles-calcules.py SITE_AVANT SITE_APRES [PAGE ...] [--tailles 1504x856 
 
 Les scripts de vérification partagent `scripts/navigateur.py` : Chrome sans interface (variable `CHROME`, sinon
 `google-chrome`, `chromium`, puis le chemin de macOS) et `serve.mjs` du socle, sur un port libre et sans cache.
+
+## Page de quiz
+
+`demarreQuiz(questions, chapitre)` (`js/quiz.js`) pose une question à la fois, explique une erreur, laisse
+réessayer ou voir la réponse, puis fait un bilan. Rien n'est noté, enregistré ni envoyé. Le cours écrit sa
+page et ses questions, sur le modèle de `examples/minimal/quiz.html` et `examples/minimal/js/questions.js`.
+Contrat : `docs/conception.md`, « Pages ».
+
+`el(balise, attributs, ...enfants)` (`js/ui/element.js`), dont le quiz se sert, construit un élément en une ligne.
 
 ## Briques de systèmes linéaires
 
@@ -226,7 +238,7 @@ déjà le code du socle.
 
 `examples/minimal/` est un vrai petit cours, disposé comme un cours (`docs/conception.md`, « Disposition
 d'un cours ») : `site.config.js`, les deux gabarits copiés des modèles, `css/cours.css`, deux illustrations
-et une annoncée, un glossaire, et ses tests (`verifieCours`, `verifieModeles`). `socle/` y est un lien vers
+et une annoncée, un glossaire, un quiz, et ses tests (`verifieCours`, `verifieModeles`). `socle/` y est un lien vers
 la racine du dépôt, à la place du sous-module. C'est l'exemple à suivre pour un nouveau cours, et la
 non-régression du socle en CI.
 

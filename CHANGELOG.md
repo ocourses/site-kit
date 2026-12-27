@@ -6,6 +6,18 @@ Un cours **épingle une version** de ce dépôt (sous-module `site/socle/`).
 
 ---
 
+## Non publié
+
+### Ajouté
+
+- **Page de quiz** : `demarreQuiz(questions, chapitre)` (`js/quiz.js`) et sa feuille `css/quiz.css`. Une question à la fois, puis un bilan ; rien n'est noté, enregistré ni envoyé. Les questions restent dans le cours. Modèle : `examples/minimal/quiz.html`. Pour ocourses/demo-course.dev#187.
+- `css/etapes.css` : le cadre d'une page en étapes (`.en-etapes`, `.etapes`, `button.principal`), lié par `quiz.css`.
+- `el(balise, attributs, ...enfants)` (`js/ui/element.js`) construit un élément en une ligne, formules et gras compris.
+
+Rien ne change pour un cours qui ne lie pas `quiz.css` ou `etapes.css` : `style.css` ne les importe pas.
+
+---
+
 ## v0.9.0 — 2026-12-26
 
 ### Ajouté

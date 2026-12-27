@@ -4,7 +4,7 @@
     scripts/fumee.py [--racine DOSSIER] [PAGE ...]
 
 Sert DOSSIER (par défaut le dépôt) avec `serve.mjs`, charge chaque page (par défaut
-l'accueil et les illustrations du cours minimal), et vérifie que la page a démarré
+l'accueil, les illustrations et le quiz du cours minimal), et vérifie que la page a démarré
 (`data-ok="1"` sur `<body>`, posé par les pages du socle une fois KaTeX chargé) et
 que la console du navigateur ne contient aucune erreur. Demande le réseau (KaTeX
 est chargé depuis un CDN). Code de sortie 1 s'il y a un écart.
@@ -23,6 +23,7 @@ PAGES_PAR_DEFAUT = [
     "examples/minimal/illustration.html?id=droite",
     "examples/minimal/illustration.html?id=aire",
     "examples/minimal/illustration.html?id=inconnue",
+    "examples/minimal/quiz.html",
 ]
 ERREUR = re.compile(
     r"CONSOLE[^\n]*(Uncaught|Failed to load|net::ERR|status of 404|"

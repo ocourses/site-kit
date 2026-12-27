@@ -41,6 +41,13 @@ composants aux bannières qu'elle contient déjà. La concaténation des composa
 | `infobulle.css` | infobulles, bloc repliable, zoom, bouton « i » |
 | `style.css` | les `@import` ci-dessus, dans l'ordre de la cascade |
 
+Hors de `style.css`, liées après elle par les seules pages qui s'en servent (venues de demo-course, et non de M) :
+
+| Fichier | Contenu |
+|---------|---------|
+| `etapes.css` | page en étapes : cadre, liste des étapes, bouton principal |
+| `quiz.css` | page de quiz ; importe `etapes.css` |
+
 Un cours lie `socle/css/theme.css`, `socle/css/style.css`, puis son `css/cours.css`.
 
 ## `css/cours.css` : le reste, calculé
