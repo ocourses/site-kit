@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Le point sur les droites</title>
+    <link rel="stylesheet" href="socle/css/theme.css" />
+    <link rel="stylesheet" href="socle/css/style.css" />
+    <link rel="stylesheet" href="socle/css/quiz.css" />
+    <link rel="stylesheet" href="css/cours.css" />
+    <script type="module">
+      import { QUESTIONS } from './js/questions.js';
+      import { demarreQuiz } from './socle/js/quiz.js';
+      demarreQuiz(QUESTIONS, 'index.html');
+    </script>
+  </head>
+  <body>
+    <header class="entete entete-barre">
+      <div>
+        <p class="fil"><a class="retour" href="index.html">← Retour au cours</a></p>
+        <h1>Le point sur les droites</h1>
+      </div>
+      <div class="entete-actions"><button id="recommencer" class="bouton-lien" type="button">↺ Recommencer</button></div>
+    </header>
+    <noscript>
+      <p class="carte">Cette page demande JavaScript.</p>
+    </noscript>
+    <main class="en-etapes">
+      <ol id="etapes" class="etapes" aria-label="Les questions"></ol>
+      <section id="quiz" class="carte quiz" aria-label="La question en cours"></section>
+    </main>
+  </body>
+</html>

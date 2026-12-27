@@ -217,6 +217,14 @@ identifiant retiré d'un modèle fait échouer un test.
   l'URL, rappel, essais, « ↺ Réinitialiser » si le module a des réglages,
   glossaire, onglet ouvert gardé dans les préférences
   `<id>.illustration.<page>`.
+- **Quiz** : la page est au cours (modèle : `examples/minimal/quiz.html`), sans
+  `site.config.js`. Elle lie `css/quiz.css` après `style.css` et appelle
+  `demarreQuiz(questions, chapitre)` (`js/quiz.js`, décision 17), qui remplit
+  `#etapes` et `#quiz` et branche `#recommencer`. Une question :
+  `{ nom, texte, choix, relire: { ancre, nom } }` ; un choix :
+  `{ texte, lu, juste, pourquoi }`, où `lu` est ce que dit un lecteur d'écran,
+  à donner quand `texte` a une formule. « À relire » mène à
+  `<chapitre>#<ancre>`. Français ou anglais selon la langue de la page.
 - Moteur du glossaire : `appliqueGlossaire(glossaire, racine, cles)`
   (`js/glossaire.js`, décision 3).
 
@@ -344,5 +352,6 @@ barrée, et la nouvelle est ajoutée en dessous avec sa date.
 | 14 | Versions | SemVer, en `v0.x` tant que les trois cours ne sont pas migrés, puis `v1.0.0`. Tag annoté `vX.Y.Z` sur le commit de merge, release créée par `release.yml` à partir du CHANGELOG. | L'interface (format de `site.config`, points d'extension, exports documentés des briques) bouge encore ; les cours épinglent une version précise. Voir le README. |
 | 15 | Simulateur | Il reste dans `automatique`. Le socle lui offre `pagesDuTheme` (seule clé facultative) et la greffe sur `#theme-<id>` de l'accueil ; le drapeau `simulateur` sort du catalogue. | Un seul cours l'emploie, il fait plus de 2 500 lignes et dépend de uPlot : c'est un domaine, pas une brique. Sans `pagesDuTheme`, A garderait une copie divergente de `parcours.js` (ocourses/site-kit#7). |
 | 16 (2026-12-22) | Charte ocots | `css/theme-ocots.css` dans le socle, bien qu'un seul cours s'en serve (exception à C2) ; ce qui n'appartient qu'à ses activités (le tracé d'une suite) reste dans ce cours. | La feuille doit suivre `theme.css`, rôle par rôle : seul un test du socle peut le garantir. Les autres ajouts de cette version servent aussi les cours existants. |
+| 17 (2026-12-27) | Quiz | `js/quiz.js`, `css/quiz.css`, `css/etapes.css` et `js/ui/element.js` dans le socle, bien qu'un seul cours s'en serve (exception à C2) ; les questions restent dans le cours. | Un quiz ne dépend pas de la matière : un autre cours n'a que ses questions à écrire. Les feuilles sont hors de `style.css` : rien ne change pour les cours qui n'en ont pas. |
 
 Reportées : aucune. Le simulateur et le parcours sont tranchés par la décision 15.

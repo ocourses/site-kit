@@ -14,15 +14,19 @@ const lis = (dossier, motif) =>
     .map((f) => readFileSync(join(racine, dossier, f), 'utf8'));
 
 // Classes posées par le JavaScript : `className = '…'`, début d'un `className = `…``
-// (le reste dépend de variables), `classList.add/toggle('…')` et `class="…"` dans
-// du HTML construit. Les variantes d'une classe (`pastille ${forme}`) ne sont pas
-// listées : une variante peut ne rien styler à dessein (`.pastille.fleche`). Une classe
-// ajoutée par condition dans un gabarit (`${tirets ? ' tirets' : ''}`) est relevée aussi.
+// (le reste dépend de variables), `classList.add/toggle('…')`, `class="…"` dans
+// du HTML construit, et `class: …` donné à `el`, condition comprise (`class: finie ? 'gagne' : ''`).
+// Les variantes d'une classe (`pastille ${forme}`) ne sont pas listées : une variante peut
+// ne rien styler à dessein (`.pastille.fleche`). Une classe ajoutée par condition dans un
+// gabarit (`${tirets ? ' tirets' : ''}`) est relevée aussi.
 const POSEES = [/className = '([^'$`]+)'/g, /className = `([\w-]+)/g, /\?\s*' ([\w-]+)'/g, /classList\.(?:add|toggle)\('([^'$`]+)'/g, /class="([^"$]+)"/g];
+const POSEES_PAR_EL = /class: ([^,}]+)/g;
 const classesPosees = () => {
   const noms = new Set();
+  const garde = (classes) => classes.split(/\s+/).filter(Boolean).forEach((n) => noms.add(n));
   for (const source of lis('js', /\.js$/)) {
-    for (const motif of POSEES) for (const m of source.matchAll(motif)) m[1].split(/\s+/).filter(Boolean).forEach((n) => noms.add(n));
+    for (const motif of POSEES) for (const m of source.matchAll(motif)) garde(m[1]);
+    for (const m of source.matchAll(POSEES_PAR_EL)) for (const c of m[1].matchAll(/'([^'$`]+)'/g)) garde(c[1]);
   }
   return noms;
 };

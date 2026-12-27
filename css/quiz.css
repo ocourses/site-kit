@@ -1,0 +1,125 @@
+/* Quiz (js/quiz.js) : la question, ses choix, le verdict et le bilan, dans une page en étapes. Hors de
+   style.css : seule une page de quiz lie cette feuille, après style.css. */
+
+@import url('./etapes.css');
+
+.quiz {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.quiz p {
+  margin: 0;
+}
+
+.quiz h2,
+.quiz h3 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+/* Le lecteur d'écran y arrive, on ne peut pas l'activer. */
+.quiz h2:focus {
+  outline: none;
+}
+
+.liste-quiz {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.choix-quiz {
+  display: flex;
+  gap: 0.7rem;
+  align-items: baseline;
+  text-align: left;
+  padding: 0.55rem 0.8rem;
+  font: inherit;
+}
+
+.choix-quiz::before {
+  content: '';
+  flex: none;
+  align-self: center;
+  width: 0.95rem;
+  height: 0.95rem;
+  border: 1.5px solid var(--discret);
+  border-radius: 50%;
+}
+
+.choix-quiz[role='checkbox']::before {
+  border-radius: 3px;
+}
+
+.choix-quiz[aria-checked='true'] {
+  border-color: var(--accent);
+  background: var(--accent-pale);
+}
+
+.choix-quiz[aria-checked='true']::before {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+/* Réponse donnée : un signe remplace le rond, la couleur n'est pas seule à le dire. */
+.choix-quiz[data-etat]::before {
+  border: 0;
+  background: none;
+  height: auto;
+  line-height: 1;
+  font-weight: 700;
+}
+
+.choix-quiz[data-etat='juste'] {
+  border-color: var(--observateur);
+  background: var(--observateur-zone);
+}
+
+.choix-quiz[data-etat='juste']::before {
+  content: '✓';
+  color: var(--observateur);
+}
+
+.choix-quiz[data-etat='faux'] {
+  border-color: var(--alerte);
+  background: var(--bloc-controleur);
+}
+
+.choix-quiz[data-etat='faux']::before {
+  content: '✗';
+  color: var(--alerte);
+}
+
+.choix-quiz[aria-disabled='true'] {
+  cursor: default;
+}
+
+/* La place d'une réponse est réservée : la carte ne change pas de taille. */
+.verdict-quiz {
+  display: grid;
+  gap: 0.4rem;
+  align-content: start;
+  min-height: 7.5rem;
+}
+
+.suite-quiz {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.consigne-quiz {
+  font-size: 0.9rem;
+  color: var(--discret);
+}
+
+.bilan-quiz {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+.bilan-quiz .bouton-lien {
+  margin-right: 0.4rem;
+}

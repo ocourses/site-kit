@@ -36,3 +36,13 @@ test('before et getElementById', () => {
   assert.ok(document.getElementById('b') === b);
   assert.equal(document.getElementById('z'), null);
 });
+
+test('replaceChildren vide puis remplit ; delete dataset.x retire l’attribut', () => {
+  const document = installeDom();
+  const ancien = document.body.appendChild(el('p', { 'data-etat': 'faux' }));
+  delete ancien.dataset.etat;
+  assert.equal(ancien.hasAttribute('data-etat'), false);
+  document.body.replaceChildren(el('b'), 'texte');
+  assert.equal(ancien.parentNode, null);
+  assert.deepEqual(document.body.childNodes.map((n) => n.tagName ?? n.nodeValue), ['B', 'texte']);
+});

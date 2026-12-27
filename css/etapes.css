@@ -1,0 +1,95 @@
+/* Page en étapes : une liste d'étapes (`.etapes`) au-dessus de la carte de l'étape en cours, dans un
+   cadre `.en-etapes`, enfant de <body>. Hors de style.css : une page qui s'en sert lie cette feuille,
+   ou quiz.css, après style.css. */
+
+.en-etapes {
+  max-width: 62rem;
+  margin: 0 auto;
+  padding: 0.6rem 16px 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Le titre reste en haut, les étapes et leur carte sont au milieu de la place qui reste. `safe` :
+   trop hautes pour la fenêtre, elles partent du haut et la page défile. Pas sur un téléphone, où le
+   texte d'une réponse grandit la carte : elle bougerait. */
+@media (min-width: 640.02px) {
+  body:has(> .en-etapes) {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  body > .en-etapes {
+    flex: 1;
+    width: 100%;
+    justify-content: safe center;
+  }
+}
+
+.etapes {
+  display: flex;
+  gap: 0.4rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.etapes li {
+  flex: 1;
+}
+
+.etapes button {
+  width: 100%;
+  border: 0;
+  border-top: 4px solid var(--grille);
+  border-radius: 0;
+  background: none;
+  text-align: left;
+  padding: 0.3rem 0;
+  font-size: 0.85rem;
+  color: var(--discret);
+}
+
+.etapes .gagne button {
+  border-color: var(--observateur);
+}
+
+.etapes [aria-current='step'] {
+  border-color: var(--accent);
+  color: var(--texte);
+  font-weight: 600;
+}
+
+/* Après l'étape en cours : une étape manquée garde sa couleur, même ouverte. */
+.etapes .manque button {
+  border-color: var(--alerte);
+}
+
+/* Le bouton qui fait avancer. */
+button.principal {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--fond);
+  font-weight: 600;
+}
+
+button.principal:hover {
+  background: var(--accent-fort);
+}
+
+/* Téléphone : seule l'étape en cours garde son nom. */
+@media (max-width: 640px) {
+  .etapes button {
+    font-size: 0;
+  }
+
+  .etapes [aria-current='step'] {
+    font-size: 0.85rem;
+  }
+
+  .etapes li:has([aria-current='step']) {
+    flex: 4;
+  }
+}

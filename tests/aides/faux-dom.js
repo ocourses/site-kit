@@ -126,6 +126,10 @@ class Element extends Noeud {
           this.setAttribute(`data-${kebab(String(cle))}`, v);
           return true;
         },
+        deleteProperty: (_, cle) => {
+          this.removeAttribute(`data-${kebab(String(cle))}`);
+          return true;
+        },
       },
     );
     this.classList = {
@@ -221,6 +225,11 @@ class Element extends Noeud {
 
   prepend(...noeuds) {
     this.insere(0, noeuds);
+  }
+
+  replaceChildren(...noeuds) {
+    this.textContent = '';
+    this.append(...noeuds);
   }
 
   contains(n) {
