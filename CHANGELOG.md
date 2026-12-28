@@ -6,6 +6,14 @@ Un cours **épingle une version** de ce dépôt (sous-module `site/socle/`).
 
 ---
 
+## À venir
+
+### Modifié
+
+- **Changement visible** : dans une page en étapes (`css/etapes.css`, donc aussi un quiz), les étapes et leur carte sont à une distance fixe sous le titre, et non plus au milieu de la hauteur : elles se déplaçaient d'une question à l'autre. Sur téléphone, le nom de l'étape en cours a toujours la place de deux lignes, et les traits des étapes sont alignés. Pour ocourses/controle-optimal.dev#5.
+
+---
+
 ## v0.10.0 — 2026-12-27
 
 ### Ajouté
