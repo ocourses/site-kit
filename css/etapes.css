@@ -2,30 +2,15 @@
    cadre `.en-etapes`, enfant de <body>. Hors de style.css : une page qui s'en sert lie cette feuille,
    ou quiz.css, après style.css. */
 
+/* Sous le titre, à une distance fixe : centrées dans la hauteur, les étapes se déplaçaient d'une
+   question à l'autre, avec la hauteur de la carte. */
 .en-etapes {
   max-width: 62rem;
   margin: 0 auto;
-  padding: 0.6rem 16px 1.5rem;
+  padding: 20px 16px 1.5rem;
   display: flex;
   flex-direction: column;
   gap: 14px;
-}
-
-/* Le titre reste en haut, les étapes et leur carte sont au milieu de la place qui reste. `safe` :
-   trop hautes pour la fenêtre, elles partent du haut et la page défile. Pas sur un téléphone, où le
-   texte d'une réponse grandit la carte : elle bougerait. */
-@media (min-width: 640.02px) {
-  body:has(> .en-etapes) {
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-  }
-
-  body > .en-etapes {
-    flex: 1;
-    width: 100%;
-    justify-content: safe center;
-  }
 }
 
 .etapes {
@@ -82,11 +67,14 @@ button.principal:hover {
 /* Téléphone : seule l'étape en cours garde son nom. */
 @media (max-width: 640px) {
   .etapes button {
+    display: block;
     font-size: 0;
   }
 
+  /* Toujours la place de deux lignes : un nom court ne fait pas remonter la carte. */
   .etapes [aria-current='step'] {
     font-size: 0.85rem;
+    min-height: calc(4px + 0.6rem + 2lh);
   }
 
   .etapes li:has([aria-current='step']) {
