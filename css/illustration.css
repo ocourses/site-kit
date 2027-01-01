@@ -426,6 +426,16 @@ canvas.toile.saisissable {
   cursor: grab;
 }
 
+/* Tableau dont une ligne se choisit d'un clic (un rang, une valeur de n) : la
+   classe se pose sur le tableau, et le cours écoute les clics. */
+.lignes-cliquables tbody tr {
+  cursor: pointer;
+}
+
+.lignes-cliquables tbody tr:hover td {
+  background: var(--zone-stable);
+}
+
 .legende-courbes {
   display: flex;
   flex-wrap: wrap;
