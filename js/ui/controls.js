@@ -161,6 +161,34 @@ export function champ(parent, { latex, min, max, pas, valeur, unite = '', pasFle
   return { fixe: (v) => fixe(v, 4), bornes, fixeMax: (m) => bornes(limites.min, m) };
 }
 
+// Les deux coordonnées d'un point qu'on fait aussi glisser à la souris, en deux
+// champs côte à côte (curseur, flèches ▲ ▼ et saisie) : la souris ne doit pas
+// être le seul moyen de régler une grandeur. `champs` : [{ latex, min, max,
+// pas, pasFleche }], avec 0,01 et 0,1 pour `pas` et `pasFleche` par défaut ;
+// `change([a, b])` à chaque modification. Renvoie { fixe([a, b]), bornes(i, min, max) } :
+// `fixe` est appelé après un glisser, et ne déclenche pas `change`.
+export function champsPoint(parent, champs, valeurs, change) {
+  const ligne = document.createElement('div');
+  ligne.className = 'reglages-2';
+  parent.appendChild(ligne);
+  const courant = valeurs.slice();
+  const c = champs.map((options, i) =>
+    champ(ligne, { pas: 0.01, pasFleche: 0.1, ...options, valeur: valeurs[i] }, (v) => {
+      courant[i] = v;
+      change(courant.slice());
+    }),
+  );
+  return {
+    fixe(v) {
+      v.forEach((x, i) => {
+        courant[i] = x;
+        c[i].fixe(x);
+      });
+    },
+    bornes: (i, min, max) => c[i].bornes(min, max),
+  };
+}
+
 // Saisie numérique seule ; `change(valeur)` est appelé à chaque saisie valide.
 export function saisieNombre(parent, latex, valeur, unite = '', change = null, { pas = 0.1, min, max } = {}) {
   const { etiquette, saisie, u } = elements(latex, unite);

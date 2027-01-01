@@ -6,6 +6,14 @@ Un cours **épingle une version** de ce dépôt (sous-module `site/socle/`).
 
 ---
 
+## Non publié
+
+### Ajouté
+
+- **`champsPoint(parent, champs, valeurs, change)`** (`js/ui/controls.js`) : les deux coordonnées d'un point qu'on fait aussi glisser à la souris, en deux `champ()` côte à côte, dans une grille `.reglages-2` (`css/champs.css`), une seule colonne sur téléphone (`max-width: 600px`). Renvoie `{ fixe([a, b]), bornes(i, min, max) }`. Venu de calcul-differentiel-edo-enseignants (six pages) ; mesure-integration a un besoin voisin. Pour #43.
+
+---
+
 ## v0.11.0 — 2026-12-28
 
 ### Modifié

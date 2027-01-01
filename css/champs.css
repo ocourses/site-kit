@@ -63,6 +63,24 @@
   color: var(--accent);
 }
 
+/* Les deux coordonnées d'un point (`champsPoint`) : deux champs côte à côte, plus
+   étroits que les autres ; un par ligne sur téléphone, où ils ne tiennent pas. */
+.reglages-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 1em;
+}
+
+.reglages-2 .champ {
+  grid-template-columns: 3.2em minmax(0, 1fr) 5.4em 0;
+}
+
+@media (max-width: 600px) {
+  .reglages-2 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 .champ-court {
   grid-template-columns: 4.5em 7em auto;
 }
