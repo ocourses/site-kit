@@ -75,9 +75,12 @@ let suivant = 0;
 
 // Bloc repliable : un en-tête cliquable et un contenu, ouvert ou non selon `ouvert` ; `change(ouvert)` est appelé à chaque
 // bascule (pour la garder dans les préférences). Renvoie { carte, contenu }.
-export function repliable(parent, titre, { ouvert = false, change = () => {} } = {}) {
+// `superpose` : sur grand écran, l'en-tête reste en bas de la zone et le contenu se déplie au-dessus, par-dessus
+// les figures, au lieu de leur prendre de la hauteur (css/illustration.css) ; sur téléphone, rien ne change.
+export function repliable(parent, titre, { ouvert = false, change = () => {}, superpose = false } = {}) {
   const s = document.createElement('section');
   s.className = 'carte repliable';
+  s.classList.toggle('superpose', superpose);
   const bouton = document.createElement('button');
   bouton.type = 'button';
   bouton.className = 'entete-repliable';

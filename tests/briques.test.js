@@ -67,6 +67,19 @@ test('repliable : identifiants uniques et déterministes, bascule et rappel', ()
   assert.deepEqual(vus, [true, false]);
 });
 
+test('repliable : `superpose` pose la classe du même nom, sans changer le reste', () => {
+  const parent = el('div');
+  const ordinaire = briques.repliable(parent, 'Un');
+  const superpose = briques.repliable(parent, 'Deux', { ouvert: true, superpose: true });
+  assert.equal(ordinaire.carte.classList.contains('superpose'), false);
+  assert.equal(superpose.carte.classList.contains('superpose'), true);
+  assert.equal(superpose.carte.classList.contains('repliable'), true);
+  assert.equal(superpose.carte.classList.contains('ouvert'), true);
+  superpose.carte.querySelector('button').dispatchEvent(evenement('click', { bubbles: false }));
+  assert.equal(superpose.carte.classList.contains('superpose'), true, 'replié, il reste superposé');
+  assert.equal(superpose.contenu.hidden, true);
+});
+
 test('choixRadios : `fixe` coche l’option sans appeler `change`', () => {
   const parent = el('div');
   const appels = [];
