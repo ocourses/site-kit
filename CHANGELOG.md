@@ -6,7 +6,7 @@ Un cours **épingle une version** de ce dépôt (sous-module `site/socle/`).
 
 ---
 
-## Non publié
+## v0.12.0 — 2027-01-01
 
 ### Ajouté
 
