@@ -13,7 +13,7 @@ const briques = await import('../js/briques/commun.js');
 const { LARGEURS_ZOOM, borneTemps, dilate } = await import('../js/briques/interaction.js');
 
 test('commun.js réunit toutes les briques', () => {
-  for (const nom of ['carte', 'barreOutils', 'boutonInfo', 'boutonAide', 'repliable', 'choixRadios', 'legende', 'paragraphe', 'verdict', 'tableau', 'toile', 'glisse', 'zoomable']) {
+  for (const nom of ['carte', 'barreOutils', 'boutonInfo', 'boutonAide', 'repliable', 'choixRadios', 'legende', 'paragraphe', 'verdict', 'tableau', 'toile', 'glisse', 'moletteLog', 'zoomable']) {
     assert.equal(typeof briques[nom], 'function', nom);
   }
 });
@@ -65,6 +65,19 @@ test('repliable : identifiants uniques et déterministes, bascule et rappel', ()
   trois.carte.querySelector('button').dispatchEvent(evenement('click', { bubbles: false }));
   trois.carte.querySelector('button').dispatchEvent(evenement('click', { bubbles: false }));
   assert.deepEqual(vus, [true, false]);
+});
+
+test('repliable : `superpose` pose la classe du même nom, sans changer le reste', () => {
+  const parent = el('div');
+  const ordinaire = briques.repliable(parent, 'Un');
+  const superpose = briques.repliable(parent, 'Deux', { ouvert: true, superpose: true });
+  assert.equal(ordinaire.carte.classList.contains('superpose'), false);
+  assert.equal(superpose.carte.classList.contains('superpose'), true);
+  assert.equal(superpose.carte.classList.contains('repliable'), true);
+  assert.equal(superpose.carte.classList.contains('ouvert'), true);
+  superpose.carte.querySelector('button').dispatchEvent(evenement('click', { bubbles: false }));
+  assert.equal(superpose.carte.classList.contains('superpose'), true, 'replié, il reste superposé');
+  assert.equal(superpose.contenu.hidden, true);
 });
 
 test('choixRadios : `fixe` coche l’option sans appeler `change`', () => {

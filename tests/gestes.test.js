@@ -9,7 +9,7 @@ import { el, evenement, installeDom, installeStyleCalcule } from './aides/faux-d
 
 installeDom();
 installeStyleCalcule();
-const { boutonVue, glisse, zoomable } = await import('../js/briques/interaction.js');
+const { boutonVue, glisse, moletteLog, zoomable } = await import('../js/briques/interaction.js');
 const { Repere } = await import('../js/ui/repere.js');
 const { Camera } = await import('../js/ui/camera3d.js');
 const { Vue3D } = await import('../js/ui/vue3d.js');
@@ -104,4 +104,32 @@ test('Repere.axes : `enL` trace les axes à gauche et en bas, sinon en x = 0 et 
   const [[, yH2], [xV2]] = debuts(r2);
   assert.ok(Math.abs(yH1 - r1.Y(0)) < 1e-9 && Math.abs(xV1 - r1.X(-1)) < 1e-9, 'par défaut : y = 0 et le bord droit');
   assert.ok(Math.abs(yH2 - r2.Y(-5)) < 1e-9 && Math.abs(xV2 - r2.X(-3)) < 1e-9, 'enL : le bas et la gauche');
+});
+
+test('moletteLog : `change` reçoit la rotation en décades, bornée à une par cran', () => {
+  const canevas = fauxCanevas();
+  const recus = [];
+  moletteLog(canevas, (d) => recus.push(d));
+  for (const deltaY of [100, -200, 400, 5000, -5000]) canevas.dispatchEvent(evenement('wheel', { deltaY }));
+  assert.deepEqual(recus, [0.25, -0.5, 1, 1, -1]);
+});
+
+test('moletteLog : la page ne défile pas pendant le geste', () => {
+  const canevas = fauxCanevas();
+  moletteLog(canevas, () => {});
+  const ev = evenement('wheel', { deltaY: 50 });
+  canevas.dispatchEvent(ev);
+  assert.equal(ev.defaultPrevented, true);
+});
+
+test('moletteLog : l’écouteur n’est pas passif, sans quoi la page défilerait', () => {
+  const canevas = fauxCanevas();
+  const options = [];
+  const ajoute = canevas.addEventListener.bind(canevas);
+  canevas.addEventListener = (type, f, o) => {
+    options.push([type, o]);
+    ajoute(type, f, o);
+  };
+  moletteLog(canevas, () => {});
+  assert.deepEqual(options, [['wheel', { passive: false }]]);
 });

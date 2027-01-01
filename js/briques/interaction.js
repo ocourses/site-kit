@@ -31,6 +31,21 @@ export function glisse(canvas, repere, { prend = () => true, deplace, relache = 
   canvas.addEventListener('pointercancel', fin);
 }
 
+// Molette sur un canevas qui règle une grandeur en échelle logarithmique, quand
+// l'échelle de la figure est cette grandeur (la taille d'une fenêtre, un pas) :
+// `change(d)`, d en décades, positif quand on tourne vers soi (on dézoome), borné
+// à une décade par cran. À ne pas poser avec `zoomable`, qui prend la molette pour zoomer.
+export function moletteLog(canvas, change) {
+  canvas.addEventListener(
+    'wheel',
+    (ev) => {
+      ev.preventDefault();
+      change(Math.max(-1, Math.min(1, ev.deltaY / 400)));
+    },
+    { passive: false },
+  );
+}
+
 // Bornes de la largeur d'une vue zoomée, par axe : [minimum, maximum].
 export const LARGEURS_ZOOM = { x: [0.05, 400], y: [0.02, 400] };
 

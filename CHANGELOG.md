@@ -6,6 +6,17 @@ Un cours **épingle une version** de ce dépôt (sous-module `site/socle/`).
 
 ---
 
+## Non publié
+
+### Ajouté
+
+- **`champsPoint(parent, champs, valeurs, change)`** (`js/ui/controls.js`) : les deux coordonnées d'un point qu'on fait aussi glisser à la souris, en deux `champ()` côte à côte, dans une grille `.reglages-2` (`css/champs.css`), une seule colonne sur téléphone (`max-width: 600px`). Renvoie `{ fixe([a, b]), bornes(i, min, max) }`. Venu de calcul-differentiel-edo-enseignants (six pages) ; mesure-integration a un besoin voisin. Pour #43.
+- **`moletteLog(canvas, change)`** (`js/briques/interaction.js`) : la molette d'une figure dont l'échelle *est* la grandeur (fenêtre de la tangence, ε de la jacobienne, pente d'un cône) la règle en échelle logarithmique : `change(d)` en décades, bornée à une décade par cran. Nommée ainsi pour ne pas la prendre pour le zoom de `zoomable`. Pour #43.
+- **`.lignes-cliquables`** (`css/illustration.css`) : un tableau dont une ligne se choisit d'un clic (le compact de l'échappement, une valeur de n) : curseur `pointer`, fond `--zone-stable` au survol. À ranger avec `.saisissable` et `.cliquable`. Pour #43.
+- **`repliable(parent, titre, { superpose: true })`** (`js/briques/cartes.js`, `css/illustration.css`) : sur grand écran (`min-width: 901px` et `min-height: 620px`), l'en-tête reste en bas de la zone et le contenu se déplie au-dessus, par-dessus les figures (hauteur `min(520px, 68vh)`, fond `--fond-carte`, ombre `--ombre-feuille`), au lieu de prendre de la hauteur aux autres rangées. La carte passe en `overflow: visible`. Sur téléphone rien ne change : le bloc reste dans le flux. Un repliable sans l'option est inchangé. Venu de calcul-differentiel-edo-enseignants#149. Pour #43.
+
+---
+
 ## v0.11.0 — 2026-12-28
 
 ### Modifié

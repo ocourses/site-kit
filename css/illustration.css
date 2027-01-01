@@ -155,6 +155,30 @@ body.page-illustration .entete-barre h1 {
     min-height: 0;
   }
 
+  /* Repliable « superposé » (`repliable(…, { superpose: true })`), pour un contenu
+     qu'on ne lit qu'un instant (un contre-exemple) : l'en-tête reste en bas de la
+     zone et le contenu se déplie au-dessus, par-dessus les figures, sans leur
+     prendre de hauteur. La carte ne rogne plus ce qui la dépasse. */
+  body.page-illustration .illustration-zone > .repliable.superpose,
+  body.page-illustration .illustration-zone > .repliable.superpose.ouvert {
+    flex: 0 0 auto;
+    position: relative;
+    overflow: visible;
+  }
+
+  body.page-illustration .illustration-zone > .repliable.superpose > .contenu-repliable {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 100%;
+    z-index: 20;
+    height: min(520px, 68vh);
+    padding-top: 0.9rem;
+    background: var(--fond-carte);
+    border-radius: var(--rayon-carte) var(--rayon-carte) 0 0;
+    box-shadow: var(--ombre-feuille);
+  }
+
   /* La rangée principale (figures) prend deux fois plus de hauteur que les autres. */
   body.page-illustration .illustration-zone > .principale {
     flex-grow: 2;
@@ -424,6 +448,16 @@ canvas.toile.cliquable {
 
 canvas.toile.saisissable {
   cursor: grab;
+}
+
+/* Tableau dont une ligne se choisit d'un clic (un rang, une valeur de n) : la
+   classe se pose sur le tableau, et le cours écoute les clics. */
+.lignes-cliquables tbody tr {
+  cursor: pointer;
+}
+
+.lignes-cliquables tbody tr:hover td {
+  background: var(--zone-stable);
 }
 
 .legende-courbes {

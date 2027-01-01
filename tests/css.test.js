@@ -36,3 +36,11 @@ test('style.css importe des fichiers qui existent', () => {
   assert.ok(imports.length > 0);
   for (const f of imports) assert.ok(existsSync(join(css, f)), f);
 });
+
+// Des classes que le JavaScript du socle ne pose pas : le cours les met sur ses éléments, le socle les
+// style (le contrat JS ↔ CSS ne les voit donc pas).
+test('le socle style les classes que les cours posent eux-mêmes', () => {
+  const illustration = sansCommentaires(readFileSync(join(css, 'illustration.css'), 'utf8'));
+  assert.match(illustration, /\.lignes-cliquables tbody tr\s*\{[^}]*cursor:\s*pointer/);
+  assert.match(illustration, /\.lignes-cliquables tbody tr:hover td\s*\{[^}]*background:\s*var\(--zone-stable\)/);
+});

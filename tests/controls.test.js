@@ -10,7 +10,7 @@ import { installeKatex } from './aides/faux-katex.js';
 
 installeDom();
 installeKatex();
-const { ajoutePas, champ } = await import('../js/ui/controls.js');
+const { ajoutePas, champ, champsPoint } = await import('../js/ui/controls.js');
 
 const appuie = (saisie, key, details = {}) => saisie.dispatchEvent(evenement('keydown', { key, ...details }));
 const change = (saisie) => saisie.dispatchEvent(evenement('change', { bubbles: false }));
@@ -188,4 +188,56 @@ test('champ log : au clavier, le curseur avance même quand la valeur arrondie n
   curseur.value = '0.005'; // un cran : 0,0102, arrondi à 0,01
   curseur.dispatchEvent(evenement('input', { bubbles: false }));
   assert.equal(curseur.value, '0.005');
+});
+
+// Deux champs d'un point, dans une grille `reglages-2` : curseur, saisie de chacun.
+function fabriquePoint(options = {}) {
+  const parent = el('div');
+  const appels = [];
+  const api = champsPoint(parent, [{ latex: 'a', min: -2, max: 2 }, { latex: 'b', min: 0, max: 5, ...options }], [0.5, 1], (v) => appels.push(v));
+  const grille = parent.children[0];
+  const [curseurA, saisieA_, curseurB, saisieB] = grille.querySelectorAll('input');
+  return { api, grille, curseurA, curseurB, saisieA: saisieA_, saisieB, appels };
+}
+
+test('champsPoint : deux champs côte à côte, dans une grille `reglages-2`', () => {
+  const { grille, saisieA, saisieB, curseurA, curseurB } = fabriquePoint();
+  assert.equal(grille.className, 'reglages-2');
+  assert.equal(grille.querySelectorAll('.champ').length, 2);
+  assert.deepEqual([saisieA.value, saisieB.value], ['0,5', '1']);
+  assert.deepEqual([curseurA.min, curseurA.max, curseurB.min, curseurB.max], [-2, 2, 0, 5]);
+});
+
+test('champsPoint : `change` reçoit les deux coordonnées, quel que soit le champ réglé', () => {
+  const { saisieA, saisieB, appels } = fabriquePoint();
+  saisieA.value = '1,5';
+  change(saisieA);
+  saisieB.value = '3';
+  change(saisieB);
+  assert.deepEqual(appels, [[1.5, 1], [1.5, 3]]);
+});
+
+test('champsPoint : `fixe` met les champs à jour sans appeler `change`, et la suite part de là', () => {
+  const { api, saisieA, saisieB, appels } = fabriquePoint();
+  api.fixe([-1, 4]);
+  assert.deepEqual([saisieA.value, saisieB.value], ['-1', '4']);
+  assert.deepEqual(appels, []);
+  saisieA.value = '0';
+  change(saisieA);
+  assert.deepEqual(appels, [[0, 4]]);
+});
+
+test('champsPoint : `bornes(i, min, max)` change l’étendue du i-ème champ seulement', () => {
+  const { api, curseurA, curseurB } = fabriquePoint();
+  api.bornes(1, -1, 9);
+  assert.deepEqual([curseurA.min, curseurA.max], [-2, 2]);
+  assert.deepEqual([curseurB.min, curseurB.max], [-1, 9]);
+});
+
+test('champsPoint : les flèches avancent de 0,1 par défaut ; `pasFleche` l’emporte', () => {
+  const { saisieA, saisieB } = fabriquePoint({ pasFleche: 1 });
+  appuie(saisieA, 'ArrowUp');
+  assert.equal(saisieA.value, '0,6');
+  appuie(saisieB, 'ArrowUp');
+  assert.equal(saisieB.value, '2');
 });
