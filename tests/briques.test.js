@@ -13,7 +13,7 @@ const briques = await import('../js/briques/commun.js');
 const { LARGEURS_ZOOM, borneTemps, dilate } = await import('../js/briques/interaction.js');
 
 test('commun.js réunit toutes les briques', () => {
-  for (const nom of ['carte', 'barreOutils', 'boutonInfo', 'boutonAide', 'repliable', 'choixRadios', 'legende', 'paragraphe', 'verdict', 'tableau', 'toile', 'glisse', 'zoomable']) {
+  for (const nom of ['carte', 'barreOutils', 'boutonInfo', 'boutonAide', 'repliable', 'choixRadios', 'legende', 'paragraphe', 'verdict', 'tableau', 'toile', 'glisse', 'moletteLog', 'zoomable']) {
     assert.equal(typeof briques[nom], 'function', nom);
   }
 });

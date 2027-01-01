@@ -11,6 +11,7 @@ Un cours **épingle une version** de ce dépôt (sous-module `site/socle/`).
 ### Ajouté
 
 - **`champsPoint(parent, champs, valeurs, change)`** (`js/ui/controls.js`) : les deux coordonnées d'un point qu'on fait aussi glisser à la souris, en deux `champ()` côte à côte, dans une grille `.reglages-2` (`css/champs.css`), une seule colonne sur téléphone (`max-width: 600px`). Renvoie `{ fixe([a, b]), bornes(i, min, max) }`. Venu de calcul-differentiel-edo-enseignants (six pages) ; mesure-integration a un besoin voisin. Pour #43.
+- **`moletteLog(canvas, change)`** (`js/briques/interaction.js`) : la molette d'une figure dont l'échelle *est* la grandeur (fenêtre de la tangence, ε de la jacobienne, pente d'un cône) la règle en échelle logarithmique : `change(d)` en décades, bornée à une décade par cran. Nommée ainsi pour ne pas la prendre pour le zoom de `zoomable`. Pour #43.
 
 ---
 
